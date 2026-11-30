@@ -40,12 +40,12 @@ The pass itself, and the shape of the report, are in [references/design-pass.md]
 A Claude session reviewing a PR or branch also has each reviewer below whose command is on PATH review it, with two passes started in the background with a one-hour limit:
 a correctness review of the diff against the merge base with the freshly fetched primary branch,
 and a design pass given the brief the Design section gives a fresh agent, with the absolute path of `references/design-pass.md` in place of the file.
+Run each pass as `<this skill's folder>/scripts/review-pass codex|gemini <checkout> <full head SHA> <full merge base SHA> <output file> <brief file>`, never a reviewer's command with flags you write, since zsh passed flags held in a variable as one word.
 Wait for all before acting on any pass; a run that cannot start, fails or times out is reported and holds nothing.
 
 - **Codex** (`codex`): over 44 reviews, each of its passes and of Claude's found confirmed defects no other did (yan-h/agent-config#124).
-  Run the correctness pass as `scripts/codex-pass review <checkout> <full head SHA> <full merge base SHA> <output file>` and the design pass as `scripts/codex-pass design <checkout> <head> <base> <output file> <brief file>`, never `codex` with flags you write, since zsh passed flags held in a variable as one word.
-- **Gemini** (`agy`): run each pass as `scripts/gemini-pass <checkout> <full head SHA> <full merge base SHA> <brief file> <output file>`, which reviews from a clone with no remote in `agy`'s sandbox and fails unless `agy` reports success.
-  Its correctness brief is the one the Correctness section gives a fresh subagent, with the PR description.
+  Its correctness pass takes no brief.
+- **Gemini** (`agy`): its correctness brief is the one the Correctness section gives a fresh subagent, with the PR description.
   The sandbox has no network, so each brief carries the text of every issue it names.
 
 Each reads the first reviewed head once, and its verdict steers nothing: a finding from any side that a check confirms is handled like any other.
