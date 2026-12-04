@@ -94,14 +94,14 @@ Compare the describer's account with the target. Every difference is one of:
 Start fresh red teams with `audit-premises`' tester brief and rules, telling each that it is the red team, that its candidate is this design and the write-up is the design document, and giving it
 the `audit-premises` ratings file if the candidate came with one, the ratings the intent records hold, any tolerances the owner stated, the design, the spike's results, the behaviour differences and a path for its report, not your reasoning:
 one on the whole design, and one on each piece the verdict rests on that could fail alone. State the number of agents before each attack.
-On trial (#152), a Codex pass also attacks the whole design: `design-review`'s `scripts/review-pass codex`, with the commit the design reads as head and base and a brief file holding the whole-design brief, noting there is no diff; Codex found defects Claude red teams missed.
+On trial (#152), where `codex` runs, a Codex pass also attacks the whole design, a skip or failure reported: `design-review`'s `scripts/review-pass codex`, with the commit the design reads as head and base and a brief file holding the whole-design brief, noting there is no diff; Codex found defects Claude red teams missed.
 Check each attack's central claim against the code yourself before acting on it,
 and check that each test the design relies on runs in CI: one design's loading-screen tests returned early there.
 
 An attack lands when it would change the verdict, a must-keep, a question for the owner or the point of no return,
 or when it shows a failure that a check the design relies on passes over or never runs; anything else is corrected, or goes unprotected as the global preferences say of what a project guarantees, and is not attacked again.
-Attack once whatever no attack has met, with one red team at it and what it touches: a design replacing the attacked one, a piece the owner or a spike changed, the migration plan.
-A reshape answering a landed attack is not attacked again, as re-attacks mostly undid their first round;
+Attack once whatever no attack has met, with one red team at it and what it touches: a design replacing the attacked one, a new mechanism or scope, a piece the owner or a spike changed.
+A reshape only patching what a landed attack hit is not attacked again, as re-attacks mostly undid their first round;
 check it yourself as hard as a finding, walking the attack's case through it or measuring it: red teams' answers held less often than their findings.
 Stop and report the design open, with what the next attack would aim at, when the design removes less than before the first attack, or an attack on a replacement design lands.
 
@@ -125,13 +125,14 @@ The plan stops there for that verdict only where the owner asked for the stop, a
 Each step names the decision records and intent entries it edits.
 A flag or compatibility layer introduced for the migration gets its own removal step.
 Name the point of no return, if there is one, and what must be true before passing it.
+Attack the plan once, as the design was: one migration's attack found a severe defect.
 
 If the rework cannot be incremental, say why, and what a single cut-over risks.
 
 ## Report
 
 Write the report where the proposal lives as soon as a draft exists, and keep it current, opening with what remains to do:
-a run stopped part-way, as one was by quota, is continued by a fresh session given its link.
+a run stopped part-way is continued by a fresh session given its link.
 
 Lead with a one-line verdict — do the rework, do the smaller change, or leave it — then:
 
@@ -146,7 +147,6 @@ Lead with a one-line verdict — do the rework, do the smaller change, or leave 
 - **Cost and risk:** total upfront cost, with tests, oracles and test-only hooks counted apart from production lines; what is left if the work stops after any step;
   and the signs during the migration that should stop it.
   An oracle that restates the design has a lasting cost too, stated with the target's: every change to what it restates must edit it.
-  One rework estimated at 300 lines removed landed 940 added, 860 of them event-sequence enumeration and a file scanner costed at about 60.
 - **Open work and side findings:** what happens to each open issue and pull request on the part, and the places the describer found where code and its comments disagree, which are worth fixing whatever the verdict.
 
 A step that rests on an unanswered question does not start.
