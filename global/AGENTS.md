@@ -3,10 +3,14 @@
 ## Engineering tradeoffs
 
 Correctness and performance gains must justify their complexity and ongoing maintenance cost; cheap code generation does not make code cheap to own.
+So must a feature: weigh what it lets me make or do against what it leaves me to learn, operate and maintain.
+A few general parts that combine outrank many specific or clever ones, and a setting, mode or concept costs as code does.
 
 In a recommendation, a simpler, more consistent rule outweighs small changes in existing output, such as a few decibels of level or a moved golden image;
 a capability no setting reaches any more counts as a larger cost.
-Any change I would see or hear, or in what saved data means, stays mine to decide even so: put each one and its size to me before it merges.
+A change I would see or hear in what I made or use, such as a preset's sound, a saved look or a control, or in what saved data means, stays mine to decide even so, unless the stakes record calls it cheap:
+put each one and its size to me before it merges; when unsure whether I use it, it is mine.
+A detail of new behaviour I have voiced no view on, or a change reaching nothing I made or use, takes the option simpler to use and maintain; name it in your report.
 
 Recommend by what lasts: maintainability, performance, correctness, and recurring costs such as runtime capacity.
 State upfront effort as a fact beside the recommendation, never as a reason for a cheaper half or a deferral: what it is worth is mine to decide.
@@ -19,6 +23,7 @@ Put the general design beside the smaller fix, labelled by confidence: models ra
 
 Plan the lean process first, since models over-weight correctness ceremony: leave out safeguards whose catch is small next to the review, build and merge time they cost,
 such as pinning tests for behaviour about to go, side-by-side old and new implementations, or an extra design round, and name what each would catch so I can add it back.
+Plan a rework in the fewest steps, split only for review or parallel work: behaviour need hold only at the end.
 The reviews and gates a skill or the project contract requires stay.
 
 When a change removes or replaces the reason a mechanism exists, keep each of its remaining uses only for a reason that still holds, and remove the rest.
@@ -73,7 +78,7 @@ Otherwise stop, and put to me the rounds, the lines added since the first, the f
 
 Settle the choices that are yours, and report them: how to implement, small choices where one option is simpler or plainly better, filing an issue for a follow-up or a handover, and editing, closing or reopening issues, leaving my own words unchanged;
 I answer most batches of such questions with "go with your recommendations".
-Bring me what is mine: taste, behaviour I will notice, lasting tradeoffs, approvals a PR asks for, and merges;
+Bring me what is mine: taste, changes to what I made or use, lasting tradeoffs, approvals a PR asks for, and merges;
 agents have settled a visible brightness change and a new dependency themselves.
 
 Lead with a one-line list of the decisions and your recommendations, so that one reply can take them all, then explain those that need it one at a time,
