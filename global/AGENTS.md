@@ -13,7 +13,7 @@ State upfront effort as a fact beside the recommendation, never as a reason for 
 If the answer would change were the work free, recommend that answer; a condition such as "reopen if" or "leave it unless" can be effort weighed silently.
 Investigate or review at the depth the question needs rather than offering a cheaper version first; I will say when quota is short.
 
-For a design, or a fix that would add a special case or mechanism, look first for the cleaner, more general design that removes special cases, even if it changes behaviour, supersedes a recorded decision or overhauls structure.
+For a design, or a fix that would add a special case or mechanism, including one answering an attack or a defect found mid-rework, look first for the cleaner, more general design that removes special cases, widening a rework rather than patching it, even if it changes behaviour, supersedes a recorded decision or overhauls structure: nothing is sacred.
 For a design, research how other software and the field's conventions solve the problem, and say what you found.
 Put the general design beside the smaller fix, labelled by confidence: models rarely treat an overhaul as an option, and I would rather see one that goes too far than miss a good one.
 
