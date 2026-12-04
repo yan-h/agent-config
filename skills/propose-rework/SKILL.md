@@ -19,8 +19,7 @@ and its tester brief.
 Read the project's local contract before starting, with its roadmap, recorded decisions, the owner's standing preferences, and the intent records of every area the rework touches.
 A recorded decision the rework collides with is weighed, and superseded or put to the owner, as the global preferences say.
 
-Upfront cost is treated as the global preferences say: the report states it, and the verdict rests on what lasts.
-That holds inside the design too:
+Upfront cost is treated as the global preferences say, inside the design too:
 a piece of the target is not cut, deferred or shrunk for scope, and a piece that fails a spike or an attack is reshaped before it is cut down — widened, combined with another candidate or given a different mechanism, as the rules say: one revised design made three cuts, one "for scope".
 
 If this run is itself a subagent that cannot start agents, do the describer's work yourself,
@@ -55,7 +54,7 @@ every other guarantee is open as the rules say, and one the target gives up is j
 
 Ask how you would build this part if it did not exist, given everything else in the codebase as it is.
 Aim for the most far-reaching design that reaches the outcome, not the safest: widen it beyond the named part, or take in another candidate, wherever that removes more.
-Look for prior art as the global preferences say, and at what in this codebase already does part of it, which the owner has asked for as often as prior art.
+Look for prior art as the global preferences say, and at what in this codebase already does part of it.
 Then set out:
 
 - **The target design:** what it removes — concepts, duplicated mechanisms, invariants callers must remember, classes of bug, measured cost — and what it adds.
@@ -75,7 +74,7 @@ If an assumption could sink the target design — a performance target, a librar
 with a throwaway prototype in a worktree of its own, created as the project contract says.
 Never use the session's own checkout, its branch or the shared stash: one spike switched the branch of a checkout another agent was reading.
 Before trusting a result, check that the prototype implements the design and changes what it claims: one spike's change built identical to the baseline.
-Keep the diff and outputs where the proposal lives, then remove the worktree. Do not merge it.
+Keep the diff and outputs where the proposal lives, then remove the worktree.
 If it fails, reshape the design to answer what it showed and test again; end with the smaller change or with leaving it only when no shape reaches the outcome.
 For a candidate the `audit-premises` skill tested, spike only what the audit's report marks untested, and build on a prototype the audit kept as a draft pull request instead of starting another.
 
@@ -94,24 +93,23 @@ Compare the describer's account with the target. Every difference is one of:
 
 Start fresh red teams with `audit-premises`' tester brief and rules, telling each that it is the red team, that its candidate is this design and the write-up is the design document, and giving it
 the `audit-premises` ratings file if the candidate came with one, the ratings the intent records hold, any tolerances the owner stated, the design, the spike's results, the behaviour differences and a path for its report, not your reasoning:
-one on the whole design, and one on each piece the verdict rests on that could fail alone. State the number of agents before each round.
-Every past run that added an attack found something its report would otherwise have carried.
+one on the whole design, and one on each piece the verdict rests on that could fail alone. State the number of agents before each attack.
+On trial (#152), a Codex pass also attacks the whole design: `design-review`'s `scripts/review-pass codex`, with the commit the design reads as head and base and a brief file holding the whole-design brief, noting there is no diff; Codex found defects Claude red teams missed.
 Check each attack's central claim against the code yourself before acting on it,
 and check that each test the design relies on runs in CI: one design's loading-screen tests returned early there.
 
 An attack lands when it would change the verdict, a must-keep, a question for the owner or the point of no return,
 or when it shows a failure that a check the design relies on passes over or never runs; anything else is corrected, or goes unprotected as the global preferences say of what a project guarantees, and is not attacked again.
-Stop and report the design open, with what the next attack would aim at and every attack listed, when the design now removes less than it did entering the first round, or the second round's attack lands.
-
-Otherwise attack the answer to a landed attack where it revised the design, with one red team at what it revised and what that touches: up to two rounds for the design, reshapes included.
-An answer that only adds or rewords a question for the owner earns no round.
+Attack once whatever no attack has met, with one red team at it and what it touches: a design replacing the attacked one, a piece the owner or a spike changed, the migration plan.
+A reshape answering a landed attack is not attacked again, as re-attacks mostly undid their first round;
+check it yourself as hard as a finding, walking the attack's case through it or measuring it: red teams' answers held less often than their findings.
+Stop and report the design open, with what the next attack would aim at, when the design removes less than before the first attack, or an attack on a replacement design lands.
 
 ## Map the migration surface
 
 If the verdict leans toward the rework, run one read-only agent, a lookup a light model can do:
 every caller, entry point, persisted format, public interface, configuration key and test that touches the part.
-Run before the attack, it mapped migrations that never happened.
-A finding the design did not account for is a landed attack, answered as an attack is; where no round is left, the design is reported open with the finding.
+A finding the design did not account for is a landed attack, answered as an attack is.
 
 For persisted data, file formats and public interfaces, say how existing data and callers migrate or stay compatible.
 
@@ -142,7 +140,7 @@ Lead with a one-line verdict — do the rework, do the smaller change, or leave 
 - **Guarantees:** each the target touches, with its rating or marked unrated, and what each must-keep ruled out.
 - **Designs:** target, smaller change and doing nothing, each with what it removes and what it costs.
 - **Spike:** what it tested and what it showed, or why none was needed.
-- **Attacks:** what each round hit and what changed, and whether the design was left open.
+- **Attacks:** what each attack hit, what changed, and whether the design was left open.
 - **Behaviour changes:** the fixes, as facts, and the unrated and don't-care guarantees given up.
 - **Migration:** the steps, each sized roughly as a PR, the safeguards left out, and the point of no return.
 - **Cost and risk:** total upfront cost, with tests, oracles and test-only hooks counted apart from production lines; what is left if the work stops after any step;
