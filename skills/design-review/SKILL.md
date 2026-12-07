@@ -27,14 +27,7 @@ If you wrote or shaped it, brief a fresh agent with the change at a named commit
 Leave your own view of the change out: no alternatives you suspect, no list of things to weigh, no cost prior, no fix direction for a defect you know of (state the defect alone), and no choice of yours described as the owner's; send design-pass.md itself, not a summary.
 Passes given the author's view patched what they were pointed at and returned the author's own suspicion as their top finding.
 Do not edit the checked-out tree while it reads, or it reviews a tree that moves under it.
-Run that agent as an Opus subagent, since Opus matched Fable on the same input.
-Run it on Fable where a missed defect costs most, a change touching a case its stakes record calls severe, persistence, concurrency or a public interface, or one you judge as hard:
-one `ask-api --review` call, or a Fable subagent where that call cannot carry the context or the credits have run out.
-While the Fable trial (yan-h/agent-config#149) is open, run an Opus subagent with the same brief beside each Fable pass.
-Once their findings are confirmed or dismissed, comment on the reviewed PR headed "Fable trial" where the owner owns the repository, or else put it in the report:
-each finding marked by who found it, whether it was confirmed, dismissed or left uncertain and by what check, and each verdict with its model.
-To that call add with `-f` those intent records and the files beyond the diff that the design turns on, as the `api-second-opinion` skill says, because the model cannot open them.
-Its question carries the owner's words and leaves your view out as a brief does.
+Run that agent as an Opus subagent, risky changes included: over 14 paired passes Fable found no more than Opus at three to four times the quota, and the defects both missed came from the reviewers beside Claude (yan-h/agent-config#149).
 
 The pass itself, and the shape of the report, are in [references/design-pass.md](references/design-pass.md).
 
