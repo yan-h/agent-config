@@ -39,7 +39,6 @@ a design pass's rethink otherwise arrives after the build. Wait for the answer, 
 Keep the subagent when the work needs exploring, running or editing, or when one call cannot carry everything the answer turns on:
 a correctness review hunts through callers, tests and definitions the diff does not show, which a subagent can open and an API call cannot.
 Where an Opus subagent would serve, because Fable would answer the same way, use that rather than the API.
-A skill that routes work here, as `design-review` does, sets the model and the fallback; this section covers the rest.
 
 ## Choosing the context
 
