@@ -27,25 +27,24 @@ If you wrote or shaped it, brief a fresh agent with the change at a named commit
 Leave your own view of the change out: no alternatives you suspect, no list of things to weigh, no cost prior, no fix direction for a defect you know of (state the defect alone), and no choice of yours described as the owner's; send design-pass.md itself, not a summary.
 Passes given the author's view patched what they were pointed at and returned the author's own suspicion as their top finding.
 Do not edit the checked-out tree while it reads, or it reviews a tree that moves under it.
-Run that agent as an Opus subagent, risky changes included: over 14 paired passes Fable found no more than Opus at three to four times the quota, and the defects both missed came from the reviewers beside Claude (yan-h/agent-config#149).
+In Claude, run that agent as an Opus subagent, risky changes included: Fable matched Opus at several times the quota, and the defects both missed came from other hosts' reviewers (yan-h/agent-config#149).
 
 The pass itself, and the shape of the report, are in [references/design-pass.md](references/design-pass.md).
 
-## Reviewers beside Claude
+## Other hosts' reviewers
 
-A Claude session reviewing a PR or branch also has each reviewer below whose command is on PATH review it, with two passes started in the background with a one-hour limit:
+A session reviewing a PR or branch also runs each other host's reviewer below on PATH in parallel (Claude runs both; Gemini/Antigravity runs Codex; Codex runs Gemini), starting two background passes with a one-hour limit:
 a correctness review of the diff against the merge base with the freshly fetched primary branch,
 and a design pass given the brief the Design section gives a fresh agent, with the absolute path of `references/design-pass.md` in place of the file.
-Run each pass as `<this skill's folder>/scripts/review-pass codex|gemini <checkout> <full head SHA> <full merge base SHA> <output file> <brief file>`, never a reviewer's command with flags you write, since zsh passed flags held in a variable as one word.
+Run each outside the host's sandbox as `<this skill's folder>/scripts/review-pass codex|gemini <checkout> <full head SHA> <full merge base SHA> <output file> <brief file>`, never a command with flags you write (zsh passed flags held in a variable as one word); each CLI needs network and credentials, while its sandbox has no network, so briefs carry the text of every issue they name.
 Wait for all before acting on any pass; a run that cannot start, fails or times out is reported and holds nothing.
 
-- **Codex** (`codex`): over 44 reviews, each of its passes and of Claude's found confirmed defects no other did (yan-h/agent-config#124).
+- **Codex** (`codex`): its passes found confirmed defects no other did (yan-h/agent-config#124).
   Its correctness pass takes no brief.
 - **Gemini** (`agy`): its correctness brief is the one the Correctness section gives a fresh subagent, with the PR description.
-  The sandbox has no network, so each brief carries the text of every issue it names.
 
 Each reads the first reviewed head once, and its verdict steers nothing: a finding from any side that a check confirms is handled like any other.
-The report marks who found each finding, and gives each reviewer's verdict and alternatives beside Claude's, with its model.
+The report marks who found each finding, and gives each reviewer's verdict and alternatives beside the host's, with its model.
 
 ## Report
 

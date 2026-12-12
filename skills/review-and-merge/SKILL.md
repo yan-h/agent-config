@@ -34,11 +34,10 @@ State the decision and its reason in one line before acting on it.
 
 ## Review
 
-Run the correctness review as the `design-review` skill's Correctness section describes,
-and alongside it that skill's design pass as its Design section says.
+Run the correctness review, design pass and other hosts' reviewers as the `design-review` skill's "Correctness", "Design" and "Other hosts' reviewers" sections describe.
 A pass already run on this change as `design-review` describes, asked for or not, counts as that pass: take its findings through the steps below, and the commits since through the re-read.
 A pass run any other way does not: an author's own `/code-review` missed a bug the full review then found.
-When both have returned, take these steps in order.
+When all have returned, take these steps in order.
 
 **A rethink verdict** stops the run: leave the PR open and report the alternatives with the recommendation, for the owner to choose.
 
