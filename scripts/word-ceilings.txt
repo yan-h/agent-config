@@ -1,5 +1,5 @@
-global/AGENTS.md 2406
-global/claude/CLAUDE.md 717
+global/AGENTS.md 2388
+global/claude/CLAUDE.md 750
 global/claude/agents/resumable.md 144
 skills/api-second-opinion/SKILL.md 1362
 skills/audit-drift/SKILL.md 713
