@@ -5,6 +5,7 @@ repo-relative path stripping, using stub codex and agy binaries."""
 from __future__ import annotations
 
 import os
+import shlex
 import stat
 import subprocess
 import sys
@@ -20,9 +21,19 @@ def make_exe(path: Path, body: str) -> None:
     path.chmod(path.stat().st_mode | stat.S_IXUSR)
 
 
+def clean_env() -> dict[str, str]:
+    # Strip inherited GIT_* repo-selection vars (exported to git hooks) and
+    # REVIEW_PASS_ACTIVE so fixtures stay isolated from the caller's repo.
+    return {
+        k: v
+        for k, v in os.environ.items()
+        if not k.startswith("GIT_") and k != "REVIEW_PASS_ACTIVE"
+    }
+
+
 def init_repo(path: Path) -> tuple[str, str]:
     env = {
-        **os.environ,
+        **clean_env(),
         "GIT_AUTHOR_NAME": "Test",
         "GIT_AUTHOR_EMAIL": "test@example.com",
         "GIT_COMMITTER_NAME": "Test",
@@ -52,7 +63,7 @@ class ReviewPassTest(unittest.TestCase):
         self.brief = root / "brief.md"
         self.brief.write_text("Review brief body.\n", encoding="utf-8")
         self.out = root / "out.md"
-        self.env = {k: v for k, v in os.environ.items() if k != "REVIEW_PASS_ACTIVE"}
+        self.env = clean_env()
         self.env["PATH"] = f"{self.bin}:{self.env.get('PATH', '')}"
 
     def tearDown(self):
@@ -68,7 +79,7 @@ class ReviewPassTest(unittest.TestCase):
 
     def test_refuses_nested_invocation_before_running_reviewer(self):
         marker = Path(self.tmp.name) / "ran"
-        make_exe(self.bin / "codex", f"#!/bin/sh\necho ran > {marker}\n")
+        make_exe(self.bin / "codex", f"#!/bin/sh\necho ran > {shlex.quote(str(marker))}\n")
         nested_env = {**self.env, "REVIEW_PASS_ACTIVE": "1"}
         run = self.run_pass("codex", str(self.repo), self.head, self.base, str(self.out), env=nested_env)
         self.assertNotEqual(run.returncode, 0)

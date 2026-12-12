@@ -39,7 +39,7 @@ A pass already run on this change as `design-review` describes, asked for or not
 A pass run any other way does not: an author's own `/code-review` missed a bug the full review then found.
 When all have returned, take these steps in order.
 
-**A rethink verdict** stops the run: leave the PR open and report the alternatives with the recommendation, for the owner to choose.
+**The host's rethink verdict** stops the run: leave the PR open and report the alternatives with the recommendation, for the owner to choose.
 
 **Questions.** A question is anything the global preferences make the owner's, any item the design pass lists under Questions, and any change to a public interface,
 whoever finds it; calling one a defect does not settle it.

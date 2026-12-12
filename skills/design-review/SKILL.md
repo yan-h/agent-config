@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: Review a change for correctness and for whether a different design would leave less long-term debt. Use when asked to review a diff, branch or PR for design, simplicity or maintainability, not only bugs.
+description: Review a change for correctness and for whether a different design would leave less long-term debt. Use when asked to review a diff, branch or PR.
 ---
 
 # Review the design, not only the diff
@@ -33,7 +33,7 @@ The pass itself, and the shape of the report, are in [references/design-pass.md]
 
 ## Other hosts' reviewers
 
-A session reviewing a PR or branch also runs each other host's reviewer below on PATH in parallel (Claude runs both; Gemini/Antigravity runs Codex; Codex runs Gemini), starting two background passes with a one-hour limit:
+The coordinating session reviewing a PR or branch (never a subagent or review pass) also runs each other host's reviewer below on PATH in parallel (Claude runs both; Gemini/Antigravity runs Codex; Codex runs Gemini), starting two background passes with a one-hour limit:
 a correctness review of the diff against the merge base with the freshly fetched primary branch,
 and a design pass given the brief the Design section gives a fresh agent, with the absolute path of `references/design-pass.md` in place of the file.
 Run each outside the host's sandbox as `<this skill's folder>/scripts/review-pass codex|gemini <checkout> <full head SHA> <full merge base SHA> <output file> <brief file>`, never a command with flags you write (zsh passed flags held in a variable as one word); each CLI needs network and credentials, while its sandbox has no network, so briefs carry the text of every issue they name.
