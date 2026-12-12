@@ -64,8 +64,8 @@ Stop only processes this session started, by PID: a pattern kill such as `pkill 
 
 Decide whether each branch needs a review as `review-and-merge`'s "Decide whether to review" section describes;
 an implementer who reported uncertainty is a reason to review.
-A review is the correctness review from that skill's "Review" section, without its design pass:
-a sweep takes only issues whose fix is already clear, so a design question means the issue was misclassified, and it goes to the owner as above.
+A review runs only the correctness passes (host and other hosts') from that skill's "Review" section, without design:
+a sweep takes only clear fixes, so a design question means misclassification and goes to the owner.
 
 ## Merge
 

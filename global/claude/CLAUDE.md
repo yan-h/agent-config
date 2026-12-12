@@ -19,6 +19,7 @@ Once its commits are merged or on your branch, or it made none worth keeping and
 
 ## Code review effort
 
+Run reviews and design passes at high where another host's reviewers read the same change (audit surveys stay at xhigh): xhigh doubled cost, and those reviewers find most of what one pass misses.
 When a skill runs `/code-review`, name its level, since with no level it reuses the last one typed.
 
 ## Consent to merge

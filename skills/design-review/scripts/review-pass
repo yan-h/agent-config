@@ -33,7 +33,7 @@ TIMEOUT = 3500  # seconds, inside the caller's one-hour limit
 PREAMBLE = (
     "The change under review runs from base {base} to HEAD ({head}) in the "
     "repository at your working directory: `git diff {base} HEAD`. "
-    "Change no files and post nothing{network}.\n\n"
+    "Change no files, post nothing and launch no other reviewers; there is no network.\n\n"
 )
 USAGE = ("usage: review-pass codex  CHECKOUT HEAD BASE OUTPUT [BRIEF]\n"
          "       review-pass gemini CHECKOUT HEAD BASE OUTPUT BRIEF")
@@ -88,13 +88,15 @@ def main(argv):
     reviewer = argv[1] if len(argv) > 1 else ""
     if (reviewer, len(argv)) not in (("codex", 6), ("codex", 7), ("gemini", 7)):
         sys.exit(USAGE)
+    if os.environ.get("REVIEW_PASS_ACTIVE"):
+        fail("nested review-pass is not allowed")
+    os.environ["REVIEW_PASS_ACTIVE"] = "1"
     checkout, head, base, output_file = argv[2:6]
     checkout = os.path.abspath(checkout)  # git fetch runs from inside the clone
     prompt = None
     if len(argv) == 7:
-        network = "; there is no network" if reviewer == "gemini" else ""
         with open(argv[6], encoding="utf-8") as f:
-            prompt = PREAMBLE.format(base=base, head=head, network=network) + f.read()
+            prompt = PREAMBLE.format(base=base, head=head) + f.read()
     scratch = tempfile.mkdtemp(prefix="review-pass-")
     clone = os.path.join(scratch, "clone")
     try:
