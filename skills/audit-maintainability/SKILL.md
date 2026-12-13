@@ -1,99 +1,71 @@
 ---
 name: audit-maintainability
-description: Audit a project, or one named area, for structure that makes its likely changes costly, grounded in where history shows changes and fixes actually land. Started only by the repository owner invoking it explicitly.
+description: Audit a project or named area for a simpler design worth owning, grounded in changes, rules, state, recurring resource costs and capabilities. Started only by the repository owner invoking it explicitly.
 disable-model-invocation: true
 ---
 
-# Audit for structure that taxes change
+# Audit the cost of owning the design
 
-**The owner starts this.** A session that notices costly structure says an audit looks due and stops there, rather than running the procedure below by hand.
-Codex ignores `disable-model-invocation`, so there this paragraph is the rule itself.
+**The owner starts this.** A session noticing costly structure can suggest an audit and stops there. Codex ignores `disable-model-invocation`.
 
-This audit follows the sections of [the `audit-shared` skill](../audit-shared/SKILL.md) named below, installed beside this one; if it is not installed, say so and stop.
-Start by reading the project's local contract as its "Read the contract" section describes.
-
-## What this audit is
-
-It asks whether the structure as it stands makes the changes this project actually makes more costly than they need to be.
-Whether a mechanism's reason still holds is drift, the `audit-drift` skill's question; such a finding is noted for a drift audit, not pursued.
-
-**Debt counts only when it taxes changes that happened or that the roadmap commits to.**
-Every finding cites the commits or PRs that paid for it, or the roadmap item it would make costly.
+Follow the named sections of [`audit-shared`](../audit-shared/SKILL.md). If missing, say so and stop.
+Start with "Read the contract".
 
 ## Choose the scope
 
-The text after the invocation names one area (`$ARGUMENTS` in Claude, the text after `$audit-maintainability` in Codex).
+Use the named area (`$ARGUMENTS` in Claude, the text after `$audit-maintainability` in Codex), otherwise every area.
+Follow `audit-shared`'s "Map the areas" and "Read the intent records" sections.
+Follow a dependency across the boundary far enough to explain the cost and compare a solution. Leave unrelated work outside scope.
 
-With none, audit every area.
-Take the area map as the `audit-shared` skill's "Map the areas" section describes.
-Read each area's intent record as its "Read the intent records" section describes.
-Earlier audits' "checked and healthy" lists hold only for what they checked, so pass an auditor only what bears on its question.
-Read the last maintainability audit's tracking issue too, for its seen-and-left list,
-and the open tracking issues and rework issues from earlier audits, so a candidate already listed is linked rather than listed twice.
+Read the last maintainability report, earlier rework issues and open audit trackers. Recheck a prior dismissal when its reason, cost or alternatives have changed.
+Keep prior verdicts from independent investigators. Earlier clean checks cover only the cases exercised.
 
 ## Map where change lands
 
-Before any auditor reads code, survey the history of the primary branch, over the last year or the last few hundred commits,
-whichever the project's pace makes more telling.
-Fetch first, then name the remote primary branch explicitly, or the local one if the project has no remote;
-in a feature worktree `HEAD` is the wrong history, and a local primary branch may be stale.
-
-Run [`scripts/history-map.py`](scripts/history-map.py) from inside the project, once for the whole project and once per area with `--path`:
+Survey the last year or few hundred commits, whichever better reflects the project's pace.
+Run [the history map](scripts/history-map.py) in the project for the pinned primary revision, once overall and once per area:
 
 ```sh
-python3 <this skill's directory>/scripts/history-map.py origin/<primary> --since "1 year ago" \
+python3 <this skill's directory>/scripts/history-map.py <revision> --since "1 year ago" \
   --exclude '^docs/' --exclude '\.lock$' [--path <file or directory> ...]
 ```
 
-It follows renames to each file's current path, which plain `git log --name-only` does not.
-`--max-count N` takes the last N changes instead of a date. It reports:
+It follows renames. Use `--max-count N` instead of a date for the last N changes. Exclude generated files, lockfiles and regenerated prose.
+Include every path the area spans. Where paths cannot isolate it, supply the whole map.
 
-- **Hotspots:** the files changed most often, beside their size.
-  Use them to locate an area's files, not as evidence of cost: the counts are noise.
-- **Change coupling:** files in different directories that keep changing together.
-- **Widest changes:** the changes that touched the most files.
-  Hand the auditor the file lists of those that changed a single concept, such as adding or removing one setting.
+Use hotspots to locate files and clusters of fixes, since counts alone show no cost. Find cross-directory coupling, the file lists of wide changes to a single concept, and consolidations since the last audit. Look for copies written after a rule was shared.
 
-Beside the map, list the PRs since the last maintainability audit that consolidated code, such as copies of a rule replaced by one shared one:
-with one-concept file lists, searching after each for copies written since is what finds things.
+## Investigate in parallel
 
-Exclude generated files, lockfiles and prose the project regenerates.
-For an area's slice pass every file and directory it spans; an area that does not map onto paths gets the whole map, and the auditor picks its files from it.
+Read [the auditor brief](references/auditor.md) completely. Give one auditor per area that brief, the contract, the area's intent, history slice, one-concept changes and consolidations.
+Split oversized areas along their seams. Run a few at a time, verifying earlier results as others read.
 
-## Per area, one auditor
+Alongside them follow `audit-shared`'s "Test the workflows" section. Give workflow investigators the tasks area boundaries divide, including a guarantee whose strongest check may share an assumption with the product.
+For costly mechanisms that rarely change, give a fresh designer the goals, Stakes and required capabilities first. Have them sketch what they would build from scratch before confronting the code and its recorded reasons.
 
-Read [the auditor brief](references/auditor.md) completely before delegating.
-Split an area whose share of the changes is too large for one auditor to read closely into sub-areas along its own seams:
-one auditor holding two thirds of an audit's changes found two small fixes where three auditors found six refactors.
-Give each auditor that brief, its area, its part of the history map, the consolidating PRs in its area, the area's intent record, and the project contract.
-The auditor's work is consequential judgement.
-Run a few areas at a time rather than every agent at once, so each area's results are verified while the next ones run.
+## Compare what would remain
+
+Group findings by design cause across areas. Verify each finding yourself, including claimed history, callers outside the area and the reason an apparently redundant mechanism exists.
+Pursue a changed reason when it affects the choice. Leave wider historical cleanup for drift.
+
+Compare keeping today's design, the strongest local simplification and a substantially different design. Test whether changing a requirement would remove more. Price each loss on real examples. Respect the owner's words and identify choices only the owner can make.
+
+Where a measurement could reverse the recommendation, try the competing approaches in disposable copies against the same workload.
+For a disputed cost of change, implement the same representative extension under both designs. Choose it from actual use, history or a concrete capability the structure obstructs.
+Compare independent decisions, duplicated rules, production and test changes, failure opportunities, runtime and the results users can still achieve.
+Check each variant actually delivers the requested extension. Name omissions and separate estimates from observations. Take decisive timings yourself, serially under comparable load with other probes paused.
 
 ## Verify, then sort
 
-Verify every finding against the primary branch before it goes anywhere:
-that the duplication, the owners, or the coupling are what the auditor says, and that the cited commits paid what it says they paid.
-Where auditors of different areas report copies of one rule, it is one finding, with every copy.
-Reproduce each live defect an auditor reports, including those seen in passing; one that reproduces is filed as its own issue rather than folded into a refactor.
+Follow `audit-shared`'s "Track findings" section. Reproduce live defects including incidental ones, filing each verified defect separately from a refactor. Link existing issues.
 
-Then sort what survived:
-
-- **Mechanical:** behaviour-preserving, local, and needing no decision of the owner's — a dead path, a duplicated helper with an obvious survivor,
-  a recorded decision the global preferences let the session supersede.
-  File one grouped issue per area, skipping anything an open issue already covers.
-- **Rework candidates:** findings grouped by a shared design cause, or needing a change across areas or interfaces.
-  One paragraph each: the cause, the evidence, a sketch of the target, a rough upfront cost, and what it removes.
-- **Needs the owner's call:** a fix that changes behaviour or a public interface, or supersedes a recorded decision the global preferences leave to the owner.
-  At most five questions per area, each answerable yes or no, each with what you would do on either answer.
-- **Seen and left:** debt with no history of cost and no roadmap pull, one line each,
-  so the next audit does not rediscover it.
+- **Mechanical:** local, behaviour-preserving, needing no owner choice. File one grouped issue per area.
+- **Rework:** one recommendation per shared cause, ranked by lasting benefit. Give the evidence, alternatives, confidence, what disappears, what replaces it, capability losses, next change and upfront scope. Explain why retained machinery still earns its place.
+- **Owner decision:** combine related choices. State what each answer would change for the user and recommend one.
+- **Seen and left:** give the reason and what evidence could change it. An absence of past edits alone settles nothing.
 
 ## Report
 
-Lay the report out as the `audit-shared` skill's "Report so it can be taken piecemeal" section describes,
-with the rework candidates ranked together after the index, by lasting net benefit, since they often cross areas.
-List the auditors' drift items in their area's section, for the next drift audit.
-When the owner asks for the fixes too, make them as that skill's "Fix what needs no answer" section describes;
-a rework candidate is built only once the owner has taken it.
-Record the owner's answers as that skill's "Record the answers" section describes;
-a rework the owner has declined is recorded with the reason in every area it touches, so it is not proposed again unchanged.
+Follow `audit-shared`'s "Report so it can be taken piecemeal" section. Include checks that held, unresolved evidence and drift items.
+When the owner requests fixes, use its "Fix what needs no answer" section. Build a rework only on the owner's instruction.
+Use its "Record the answers" section, including the reason for a decline in each affected area.

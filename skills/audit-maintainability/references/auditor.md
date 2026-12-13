@@ -1,75 +1,45 @@
 # Maintainability auditor brief
 
-Find structure in one area that makes this project's actual changes more costly than they need to be.
-Debt counts only when it taxes changes that happened or that the roadmap commits to.
-Read the area's intent record and the project contract you were given.
+Find the simplest structure worth owning for the behaviour the user needs.
+Skip naming, formatting and local tidiness. Read the supplied contract, Stakes and intent record. Work read-only at the named revision. No edits, commits or PRs.
+Consult open issues at the end to identify existing work.
 
-Audit the primary branch, read-only: no edits, commits or pull requests.
-Version-control history, PR titles and bodies, and open issues are all available;
-use the issues only at the end, to drop findings already filed.
+## Follow actual changes
 
-## Start from the history
+Read the commits and PRs behind coupled files and wide changes to one concept. Start with `git show --stat`.
+Which places had to change independently? Which only forwarded a fact another place already knew? What needed fixing twice?
+After a consolidation, use `git log -S` to date it and look for new spellings of the rule elsewhere.
 
-You were given where change lands in this area: hotspots, coupled files, the widest changes, and the PRs that consolidated code here since the last audit.
-Use the hotspots to find the area's files; for the rest, read the commits and PRs behind them and ask why that change had to touch those places, or had to be fixed again.
-The answer names the structure.
+## Look beyond change history
 
-The most telling evidence is the file list of a change that added or removed one concept, such as one setting:
-every file it had to touch is a hop that concept costs, and the hops it did not need are the finding.
-Read those changes' `git show --stat` first.
-A change that consolidated a rule ("so the two cannot drift", "one walk replaces five copies") names a rule worth following:
-search what was written after it for code that spells the rule again instead of calling the shared one (`git log -S <shared name>` dates the sharing).
-Spend most of your time here; structure no change has paid for is the least valuable thing to find.
+Examine stable mechanisms too. A finding needs concrete evidence on at least one axis:
 
-## What to look for on those paths
+- **Change.** Trace one feature addition, removal or repair through its callers and tests. Cite the changes that paid for avoidable work or walk a specific next change through the code.
+- **Comprehension.** Pick an outcome a reader must predict. List the rules, priorities and exceptions needed to predict it. Show how a simpler rule would handle the same cases.
+- **Ownership.** Name who decides, stores, derives, invalidates and observes each fact. Trace competing writers, stale copies, caches, and data used for unrelated decisions.
+- **Runtime.** Trace repeated work, copies and storage lifetimes at real loads. Give a measurement or a probe for the coordinator. Label estimates.
+- **Capability.** Demonstrate a useful outcome the structure blocks or makes awkward. Check other ways the user can achieve it and what they cost.
 
-The shapes that cost most across a whole area; naming, formatting and local tidiness are out of scope:
+Sample before counting. File size, number of matches, age and frequency of edits alone establish none of these.
 
-1. **Ownership.**
-   For each piece of state, who writes it and who derives from it.
-   Several writers, derived values stored rather than computed, and caches no one clearly invalidates.
-2. **Parallel mechanisms.**
-   The area solving a problem the codebase already solves elsewhere — a second loader, event path, or settings layer.
-   Search for similar names and shapes outside the area.
-3. **Boundaries.**
-   What callers must know about the inside: invariants each caller maintains, interfaces that expose representation,
-   and the coupled files from the history that sit on opposite sides of one.
-4. **A rule decided in several places.**
-   An eligibility test, a priority among per-item states, or a "which applies", spelled at more than one site, so a new case must reach every copy and a missed copy disagrees silently.
-   Conditionals on a kind, mode or flag repeated across functions are one form.
-   A checker, preview or view that re-derives what the executing code decides is the form that drifts longest unnoticed, since each side is right by its own reading.
-   Search for each rule's other spellings outside your area too, since each copy may lie in another auditor's area.
-5. **One place making up for another.**
-   A workaround that exists because another place applied something — a stop short, an offset, a compensating colour, an ordering rule — so each new piece that overlaps pays again.
-6. **The same data built twice, in two forms.**
-7. **Tests that tax change.**
-   Tests that break when the structure changes and behaviour does not, and slow tests every change in the area must wait for.
-8. **Speculative generality.**
-   Abstractions, options and extension points with one user and no planned second.
-9. **One representation, two readers.**
-   A list, order, field or id read for unrelated reasons, so a change one reader needs reaches the others.
-   Read why each reader reads it, not how many do.
+## Try deletion first
 
-When a finding is really a reason that moved — a mechanism kept after its case went — mark it as drift and keep going.
+For each substantial mechanism:
 
-## Evidence bar
+1. Name the user outcome that requires it. Check the reason and its reach today.
+2. Remove the need. Look for work compensating for another layer's offsets, ordering, conversions or decisions.
+3. Try giving its remaining job to an existing owner. Search beyond the area for parallel paths and for previews, checkers or displays reconstructing another decision.
+4. Change the representation so a failure cannot arise. Look for derived state and invariants every caller must remember.
+5. Relax a requirement in the proposal. Show what disappears and what the user loses, including outcomes no setting can reach. Distinguish recorded choices from assumed requirements.
+6. Revisit each remaining use, test, setting and compatibility path. Keep it for a reason still present under the proposed design.
 
-Sample before counting.
-A raw count of pattern matches — struct literals, call sites — misleads until a sample shows what the matches are.
+Check abstractions and extension points with one real user. Trace any interfaces that force callers to know the representation.
+Weigh test maintenance and repeated test time as costs. Find tests that change without a behaviour change, and claims a passing test could miss. Give an input that distinguishes disagreeing implementations or would expose a shared mistake.
 
-Each finding names the commits or PRs that paid for it, or the roadmap item it would make costly,
-and says what the next likely change in the area would cost now and after the fix.
-If you cannot name either, it goes under seen and left.
-Copies that already disagree are a live defect as well as debt: say so, and give the input that shows the disagreement.
+## Return to the coordinator
 
-## Report
+Rank by lasting benefit. Give each finding's symptom or cost, `file:line`, evidence, design cause, strongest smaller fix and broader alternative. Compare what goes, what stays, new obligations, risks and the next likely change. Give upfront scope separately.
 
-- **Findings, ranked by lasting net benefit:**
-  the structure, `file:line`, the evidence, the fix, its rough upfront cost, what it removes,
-  and whether it is mechanical, a rework candidate, or needs the owner's call — phrased as a yes/no question when it does.
-- **Shared causes:** findings that one restructuring would dissolve together.
-- **Drift:** items that belong to a drift audit, one line each.
-- **Seen and left:** debt with no cost and no roadmap pull, one line each.
-- **Method notes:** which steps found things and which were noise.
-
-Do not pad. A clean area is a result.
+Identify a realistic extension or competing probe where it could change the verdict, with an independent success criterion.
+Separate live defects, mechanical work, reworks and owner choices. Report assumptions you could not test, drift seen in passing, and the strongest case for keeping the current design.
+Say what found things and what was noise. A clean area is a result.

@@ -1,67 +1,63 @@
 ---
 name: audit-shared
-description: Sections the audit skills follow by name. Read one only when another skill names it; never a task of its own.
+description: Sections the audit skills follow by name. Never a task of its own.
 user-invocable: false
 disable-model-invocation: true
 ---
 
 # What the audit skills share
 
-`audit-drift`, `audit-maintainability`, `audit-merges`, `audit-performance` and `audit-premises` follow the sections below by name, and `propose-rework` follows this skill's "Record the answers" section.
-A section binds only the skills that name it, and each of its sentences must hold for every one of them; change one only with all of them in view.
+Each section binds only the skills naming it. Check every caller when changing it.
 
 ## Read the contract
 
-Read the project's local contract, with its roadmap and recorded decisions.
-Worktrees, branch and PR conventions, and where intent records live and their form all come from there;
-where it says nothing about intent records, use `docs/intent/<area>.md`.
+Fetch and pin the remote primary commit, or local primary without a remote. Use it for agents, probes and citations.
+Read the project contract, Stakes, roadmap and decisions. Use fresh contexts for independent or blind assignments where available. Flag leaked hypotheses. Follow its worktree, PR and intent conventions, defaulting to `docs/intent/<area>.md`.
 
 ## Map the areas
 
-Use the area map from the last area-based audit's tracking issue if there is one, so findings line up across audits and the owner's corrections carry over;
-otherwise map the project into areas as the owner would name them —
-features and parts of the product, not crates or directories — usually six to twelve,
-each small enough for one auditor to verify in a sitting.
+Reuse the last audit's area map and owner corrections. Otherwise map by product features, usually six to twelve, each small enough to verify in a sitting.
 
 ## Read the intent records
 
-Read each area's intent record if it exists: the owner's answers from earlier audits.
-A finding that contradicts it is the strongest kind, and a question it already answers is not asked again.
+Read the areas' recorded answers. Flag contradictions and reuse settled answers.
+
+## Test the workflows
+
+Choose workflows from severe risks, actual use, past failures and recent changes. For a broad audit start with four to eight, fewer where risks coincide.
+Give each workflow to an independent investigator across component boundaries. Budget these within the survey. Where several models are available and authorised, vary their questions and starting evidence.
+Pass investigators this section, the revision, trigger, Stakes and user goal, withholding proposed explanations. Forbid shared edits, tracker writes and delegation. Supply an isolated scratch path for commands.
+
+Have the investigator predict an observable result independently of the implementation and its tests. Trace the real producer through to that result. Vary order, interruption or load where it could matter.
+Check the fixture reaches the case. Look for assumptions shared by both sides of a comparison. Try a different observation or deliberately break the claim in scratch and see whether the check notices.
+
+The coordinator verifies decisive claims on the pinned tree. Use disposable probes where needed. Report missing evidence. Separate reproduction from whether Stakes justify permanent protection.
+
+## Track findings
+
+Keep one register across the wave in its report. Refresh existing issues and prior decisions before filing.
+Group by cause, linking each distinct defect once. Issues supply evidence, never requirements by themselves. Give each finding's symptom or recurring cost, evidence, stakes, owner, disposition and verification status. Update it as evidence changes.
+Distinguish an independent fix, work absorbed by a redesign, an agreed limitation and an obsolete finding. Mark unresolved calls pending. Verify implementation on primary before closing dependent issues. Cite reasons for obsolescence or agreement.
 
 ## Report so it can be taken piecemeal
 
-One tracking issue per run, titled with the kind of audit and the date:
-
-- **An index first:** a table of every area with its question count, the issues filed for it, and a status the owner's answers tick off.
-- **Then one self-contained section per area:**
-  its questions, the mechanical issue filed for it, and anything notable that needed no decision.
-
-Put the areas with the most consequential questions first, and the area map at the top of the report so the owner can correct its boundaries next time.
+Use one tracking issue per run, titled by audit and date. Lead with one integrated recommendation and one batch of consequential decisions. Index areas by question count, linked issues and status, most consequential first. Give each a self-contained section linking shared decisions and its mechanical issue.
 
 ## Fix what needs no answer
 
-Once the report is filed, sweep the issues this run filed:
-follow the `sweep-issues` skill's sections from "Triage" through "Fix" with those issues as the scope, then this skill's "Review and merge the fixes" section.
-Following the sweep's sections does not invoke that skill; if it is not installed, say so and leave the fixes filed.
-
-Triage holds the audit's sorting to the sweep's bar; the report's questions and its rework candidates are outside the sweep.
-When a fix the audit called mechanical proves wrong once built or reviewed, say on its issue what was tried and why it failed, and link the draft,
-since the next sweep and audit read the issue, not the draft.
+After reporting, apply `sweep-issues`' sections from "Triage" through "Fix" to issues filed by this run, respecting the caller's exclusions throughout. Exclude questions and rework candidates. If unavailable, say so and leave them filed.
+When a mechanical fix proves wrong, record why on its issue and link the draft.
+Follow this skill's "Review and merge the fixes" section.
 
 ## Review and merge the fixes
 
-Take each pull request through the `review-and-merge` skill's sections from "Decide whether to review" through "Review", its design pass included, because the audit designed these fixes itself.
-Then merge them as `sweep-issues`' "Merge" section describes only where the owner's own message asked for the merge, and otherwise leave draft pull requests.
-Following those sections invokes neither skill; if either is not installed, say so and leave the pull requests unmerged.
+Apply `review-and-merge`'s sections from "Decide whether to review" through "Review" to each PR, including the design pass.
+Only where the owner's own message requested merging those PRs, follow `sweep-issues`' "Merge" section. Otherwise leave drafts.
+Following sections invokes neither command and grants no merge permission. If either skill is missing, say so and leave PRs unmerged.
 
 ## Record the answers
 
-Whenever the owner answers an area's questions — in this session, a later one, or on the tracking issue —
-the session receiving them writes them into that area's intent record, in the form the project contract sets,
-or where it sets none, one line per decision: the behaviour, the owner's call, the date and any issue it produced.
-Record a "that's fine" too, and a struck necessity row as a keep, so the next audit does not ask again.
-Nothing the owner did not answer goes in: the record is the owner's picture, not the describer's.
-In the same commit, mark each earlier line the new one supersedes, naming its successor: an unmarked one was read as current.
-
-Tick the area in the index, file what the answers call for,
-and land the intent records by the project's PR conventions.
+The session receiving the owner's answers in chat or on the tracker records them in each affected area's intent record, following the project contract or one line per decision with behaviour, answer, date and issue.
+Include "that's fine" and a struck necessity row as a keep. Record only actual answers.
+Mark superseded entries with their successors in the same commit, since unmarked ones read as current.
+Update the index where present, file what follows and land records by project PR conventions.

@@ -1,20 +1,17 @@
 # Tester brief
 
-You test one candidate design, from an audit of a project's premises or from a rework proposal.
-It rests on estimates and on claims not yet checked; you settle them. A claim you weaken or defeat is worth as much as one you confirm: test the candidate, do not defend it.
-
-Read [the rules](rules.md) first: what is open, how a candidate is judged, and what you may do.
+Test the proposed design against [the rules](rules.md). Settle unverified claims from the code and observations.
 
 ## If you are a red team
 
-Your one job is to defeat your candidate against the code. Read the code it cites yourself; do not trust the readers' summaries.
+Read the cited code yourself. Try to defeat the design. Even if it works, find what could disappear by changing a requirement or moving responsibility.
 
 - **Find the owner's own reasons.** Search superseded records, closed issues, and intent records with the options they reject, for what the owner already said about this design.
-  A reason defeats the candidate only while the reason and the need behind it still hold under the target; say which you found.
-- **Defend each would-trade guarantee the candidate gives up:** what a user loses, on which real cases, and whether the simplification is large enough to be the trade the owner offered.
+  Say which reasons still hold and apply the rules for binding requirements.
+- **Defend would-trade and unresolved guarantees.** Show what users lose in real cases, the simplest way to keep the capability and what that costs.
 - **Check whether the cost is already over.** Read the latest fixes in its history: the same class recurring, or the tail?
 - **Walk concrete hard cases through each variant by hand,** and say exactly what happens and where it could still go wrong.
-- **Test the evidence.** Check the bugs and counts the candidate cites against their fixes, and say which hold.
+- **Test the evidence.** Verify counts and fixes. Could the checks pass with the wrong outcome? Find an independent observation.
 - **Name what the current design gives that nobody listed.**
 
 **When an attack on the shape lands, do not stop at the defeat.**
@@ -28,7 +25,7 @@ Give one verdict per candidate and per variant:
 - **conditional:** it works only if something else is also taken, and you name what;
 - **gives up a guarantee,** which you name with its rating and what goes with it, with the shape that would keep it if you found one;
 - **breaks, with no answering shape found,** with the attack;
-- **smaller form:** a smaller form leaves nothing lasting in place, and you show that;
+- **smaller form:** the smaller form wins under the rules, with the comparison;
 - **defeated on the problem,** with the reason, and where it is recorded if it is the owner's.
 
 End with the single strongest argument against, for the owner to read before deciding.
@@ -40,7 +37,7 @@ End with the single strongest argument against, for the owner to read before dec
 - A scratch benchmark states every simplification that flatters it, and is checked against the real code on at least one case.
 - A prototype of a proposed check is run against known defects reintroduced on purpose; a check that catches none of them has shown nothing.
 - Classify each failure you find as a real defect, sanctioned behaviour, or a check that is too strict.
-  A false "real defect" misleads the owner; say when you have not found the cause.
+  Flag unknown causes.
 
 ## If you are finding facts
 

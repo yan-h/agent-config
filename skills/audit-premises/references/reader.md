@@ -37,7 +37,7 @@ Rank your candidates and label each **strong**, **plausible** or **speculative**
 Report the ones you are unsure of; the coordinating session tests them.
 Give the first five in full and each of the rest in a paragraph:
 
-- **Premise at fault:** each record and structural assumption it supersedes, with the reason that no longer holds.
+- **Premise at fault:** assumptions and records superseded, accounting for their reasons under the rules.
 - **Recurring cost, with evidence:** commits, PRs, issues and `file:line`. Counted, not asserted.
 - **Target design,** concrete enough to attack: what owns what, and what a typical change costs afterwards.
 - **What goes away,** and **what is lost or put at risk,** naming each guarantee given up with its rating, and counting what goes with a don't-care one.

@@ -48,8 +48,10 @@ skill's "Record the answers" section says. Nothing the owner did not answer is h
 - **The audits' shared text.** Moved word for word into one place, with every difference between the copies listed; then cut by a list with word counts that he takes whole or strikes from. 2026-11-14, #110 (2).
 - **The audit commands.** Today's five are kept, for now. 2026-11-14, #110 (3).
 - **`audit-premises` and `audit-merges` in that change.** Premises comes under the shared text, and its length waits for a draft; the merge audit's wording is left alone. 2026-11-14, #110 (4).
+- **Audit redesign.** Keep the five commands. Combine area surveys with independent end-to-end investigations, challenge the checks, compare simpler designs on realistic work and track findings together. Bring consequential decisions in one batch. 2026-12-12.
 
 ## Rework skills
 
-- **`propose-rework` rating guarantees up front, and either rework skill asking for tolerances.** Dropped; tolerances are taken only when he states them. `audit-premises` keeps its rating step until a run has tested it. 2026-11-14, #103 (E1); in #104.
+- **`propose-rework` rating guarantees up front, and either rework skill asking for tolerances.** Dropped; tolerances are taken only when he states them. `audit-premises` keeps its rating step until a run has tested it. 2026-11-14, #103 (E1); in #104. Superseded for premises ratings by the next entry.
+- **Premises ratings.** Keep the inventory and reuse recorded ratings. Investigate unrated guarantees without assuming consent. Ask about consequential losses with the recommendation. 2026-12-12.
 - **Attack rounds in `audit-premises`.** One per form; further rounds belong to `propose-rework`. 2026-11-14, #103 (E2); in #104, and the round cap is tracked in #89.

@@ -10,9 +10,7 @@ use the issues only to drop findings already filed, at the end, and for whether 
 
 ## What drift looks like
 
-The typical shape: a mechanism added for one case is extended to others by analogy, and its setting removed and frozen at full strength;
-the first case later gets a better method and leaves, the PR that moved it says the rest "keep their existing behaviour",
-and the mechanism stays with no reason holding it up and a control that can no longer reach its own end, while tests asserting it rather than the behaviour keep passing.
+Look for a mechanism extended to other cases by analogy. When the original case moved elsewhere, did anyone revisit what the rest still needed?
 
 Its kinds: an orphaned mechanism, whose motivating case went while it stays for the others;
 a mechanism the stakes record does not pay for, though its reason holds;
@@ -21,13 +19,12 @@ a test guarding a mechanism rather than a behaviour, or a fixture that cannot re
 intent restated wrongly and then built on, as when a handoff or cleanup keeps the data and loses the model;
 and prose describing something removed.
 
-## Before anything else
+## Start with today's need
 
-Pull the area's fresh defaults: what a new user or a new document starts with.
-Which tests matter, and which behaviour is the COMMON case, follows from them;
-tests often run on a configuration the product does not ship.
+Check shipped defaults and recorded user goals. Before looking up origins, sketch the simplest behaviour and ownership that would serve them today. Which mechanisms would you never introduce?
+Where the original reason still holds, compare this sketch with what shipped. Trace what could go and what users would lose.
 
-## What found things (spend the time here)
+## Investigate
 
 1. **Trace each mechanism to its origin.**
    Inventory the area's flags, passes, special cases, constants and settings.

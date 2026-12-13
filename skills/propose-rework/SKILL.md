@@ -1,6 +1,6 @@
 ---
 name: propose-rework
-description: Design one large rework of a named part of a project — a restructuring with high upfront cost for lasting gains in maintainability, performance or correctness, possibly changing behaviour — as a costed, attacked proposal with an incremental migration, for the owner to decide. Use when asked to plan or evaluate a rework, rewrite or re-architecture; not for a change that fits in one PR.
+description: Design one large rework of a named part of a project — a restructuring with high upfront cost for lasting gains in maintainability, performance or correctness, possibly changing behaviour — as a costed, attacked proposal with a lean migration, for the owner to decide. Use when asked to plan or evaluate a substantial rewrite or architectural change.
 ---
 
 # Propose one rework
@@ -29,14 +29,12 @@ and stop after "Behaviour that changes", returning the design marked unattacked 
 
 State what the current design costs today, with evidence:
 the commits and PRs that paid for it, the bugs it produced, the roadmap items it blocks, and what a user notices.
-A runtime cost no user notices is reported as that; it is a weak reason to rework.
-A cost a user does notice is measured before it is called nothing: one verdict called an unmeasured judder nothing.
-A gain claimed for the target — an upstream fix, a speed-up — is checked the same way before a verdict rests on it.
+Measure recurring resource and capacity costs alongside user-visible delays. Verify claimed gains and check what the user still gets before relying on them.
 If the cost cannot be shown, say so; the proposal may end there.
 
 List the open issues, pull requests and branches on the part; the report says what the rework does to each.
 
-A candidate the `audit-premises` skill tested arrives with this done: its section of that audit's report is the grounding, once you have checked it still holds on the primary branch.
+Reuse the evidence from any audit after checking it still holds on the primary branch. Fill gaps.
 
 ## Map what exists, in parallel
 
@@ -47,8 +45,8 @@ An earlier audit's describer report on the part serves instead while the code it
 
 The proposal and the spike's outputs go to the tracker; without one, they go in a Markdown design document on a branch, as a draft pull request where the project has them.
 
-Do not rate guarantees up front or ask for tolerances. A rating stands only where the intent records hold one or a candidate from `audit-premises` arrived with a ratings file, and a tolerance only where the owner stated it;
-every other guarantee is open as the rules say, and one the target gives up is judged as "Behaviour that changes" says.
+Do not rate guarantees up front or ask for tolerances. A rating stands only where the intent records hold one or a candidate from `audit-premises` arrived with a ratings file, and a tolerance only where the owner gave it for this work. Exclude audit-only tolerances.
+Every other guarantee is open as the rules say, and one the target gives up is judged as "Behaviour that changes" says.
 
 ## Design
 
@@ -66,7 +64,7 @@ Then set out:
 The smaller change is the verdict only when it leaves nothing lasting in place that the target would remove, or the target's risks and lasting costs outweigh what more it removes;
 never because it is cheaper to build or easier to defend.
 
-If a design is open between two real options, compare them rather than picking silently.
+Where measurements could change the choice, spike competing options against the same workload or representative extension.
 
 ## Spike the riskiest assumption
 
@@ -76,23 +74,20 @@ Never use the session's own checkout, its branch or the shared stash: one spike 
 Before trusting a result, check that the prototype implements the design and changes what it claims: one spike's change built identical to the baseline.
 Keep the diff and outputs where the proposal lives, then remove the worktree.
 If it fails, reshape the design to answer what it showed and test again; end with the smaller change or with leaving it only when no shape reaches the outcome.
-For a candidate the `audit-premises` skill tested, spike only what the audit's report marks untested, and build on a prototype the audit kept as a draft pull request instead of starting another.
+Reuse audit evidence and prototypes that still hold. Test the remaining uncertainties.
 
 ## Behaviour that changes
 
 Compare the describer's account with the target. Every difference is one of:
 
-- **a guarantee given up,** judged by its rating: a must-keep is a regression the design must remove;
-  a would-trade one, or an unrated one the global preferences bring to the owner, is a yes/no question, with what a user loses on which real cases and what happens on either answer;
-  any other unrated one is listed;
-  a don't-care is listed;
-- **a fix,** citing the record, issue or intent entry that makes today's behaviour a defect: listed as a fact; without such a citation it is a question with a recommended yes;
+- **a guarantee given up,** judged by the rules. Preserve must-keeps. Bring would-trade guarantees and unresolved losses the global preferences reserve for the owner together, with real cases and the outcomes on either answer. List the rest.
+- **a fix,** citing the owner's answer, recorded constraint or Stakes that make today's behaviour a defect. An issue alone establishes no requirement. Put uncertain behaviour changes to the owner;
 - **a regression** the design must remove.
 
 ## Attack the design
 
 Start fresh red teams with `audit-premises`' tester brief and rules, telling each that it is the red team, that its candidate is this design and the write-up is the design document, and giving it
-the `audit-premises` ratings file if the candidate came with one, the ratings the intent records hold, any tolerances the owner stated, the design, the spike's results, the behaviour differences and a path for its report, not your reasoning:
+the current ratings and applicable tolerances, the design, the spike's results, the behaviour differences and a path for its report, not your reasoning:
 one on the whole design, and one on each piece the verdict rests on that could fail alone. State the number of agents before each attack.
 On trial (#152), where `codex` runs, a Codex pass also attacks the whole design, a skip or failure reported: `design-review`'s `scripts/review-pass codex`, with the commit the design reads as head and base and a brief file holding the whole-design brief, noting there is no diff; Codex found defects Claude red teams missed.
 Check each attack's central claim against the code yourself before acting on it,
@@ -115,19 +110,12 @@ For persisted data, file formats and public interfaces, say how existing data an
 
 ## Migration
 
-Plan the fewest steps that each land on their own with the project's gate passing.
-The target's behaviour and speed hold at the migration's end, and between its steps only where the owner said they must.
-Plan the safeguards lean, as the global preferences say.
-Pin with tests only the must-keeps that existing tests do not cover; pin nothing the rework deletes.
+Plan one cutover. Split only for review or parallel work. Keep required reviews and gate the combined landing head once. Intermediate behaviour and speed matter only where the owner requires them.
+Plan safeguards as the global preferences say. Pin only uncovered must-keeps. Name the records each step changes. Remove temporary compatibility code within the plan.
 
-Where the outcome is judged by ear or eye, or the target adds a capability, the first step is the smallest build the owner can try, since his verdict on it can redirect the design.
-The plan stops there for that verdict only where the owner asked for the stop, as the global preferences say of a check asked of him.
-Each step names the decision records and intent entries it edits.
-A flag or compatibility layer introduced for the migration gets its own removal step.
+For sensory changes or new capabilities, start with the smallest build the owner can try, in scratch if helpful. Pause for that verdict only if requested.
 Name the point of no return, if there is one, and what must be true before passing it.
 Attack the plan once, as the design was: one migration's attack found a severe defect.
-
-If the rework cannot be incremental, say why, and what a single cut-over risks.
 
 ## Report
 
@@ -143,7 +131,7 @@ Lead with a one-line verdict — do the rework, do the smaller change, or leave 
 - **Spike:** what it tested and what it showed, or why none was needed.
 - **Attacks:** what each attack hit, what changed, and whether the design was left open.
 - **Behaviour changes:** the fixes, as facts, and the unrated and don't-care guarantees given up.
-- **Migration:** the steps, each sized roughly as a PR, the safeguards left out, and the point of no return.
+- **Migration:** the cutover risks, steps, omitted safeguards, and the point of no return.
 - **Cost and risk:** total upfront cost, with tests, oracles and test-only hooks counted apart from production lines; what is left if the work stops after any step;
   and the signs during the migration that should stop it.
   An oracle that restates the design has a lasting cost too, stated with the target's: every change to what it restates must edit it.

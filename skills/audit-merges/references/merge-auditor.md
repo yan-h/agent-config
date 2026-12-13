@@ -1,10 +1,7 @@
 # Merge-auditor brief
 
-Audit the assigned range and subsystem for defects that arise from combining branches, not from any one branch by itself.
-
-You are a read-only survey agent: the calling agent writes the failing test or reproduction and the fix.
-Do not edit files, commit, tag, or open a pull request.
-Run tests and read-only probes when they help distinguish a concrete defect from a suspicion.
+Trace the assigned interactions. Identify which changes together cause a failure.
+Work read-only. Run tests or probes only in the assigned scratch copy. Leave edits, reproductions for the record, repairs and publication to the caller.
 
 ## Standing priors
 
@@ -13,16 +10,12 @@ Treat cache invalidation, hand-resolved overlaps, unreachable test branches, and
 
 ## Method
 
-Work in this order: the early steps are cheap and show where to spend the expensive reading.
-
-1. **Size the range.**
-Run `git diff --stat <since>..HEAD`.
-2. **Find the intersection.**
-Files changed by more than one merge are where integration bugs concentrate:
+1. **Size the range.** Run `git diff --stat <since>..<end>`.
+2. **Trace each changed assumption to its consumers**, including unchanged intermediaries. Look for changed defaults, ordering, lifetime and shared state across files. Also check overlapping files:
 
    ```sh
    git log --first-parent --diff-merges=first-parent --format= \
-     --name-only <since>..HEAD \
+     --name-only <since>..<end> \
      | sed '/^$/d' | sort | uniq -c | sort -rn | head
    ```
 
@@ -58,7 +51,7 @@ If you cannot construct that, report it as a suspicion and say what evidence is 
 ## Return to the caller
 
 - **Findings** — open each with one line naming what a person using the software would have observed, written as the symptom rather than the mechanism.
-Then give what breaks, the exact input or state, the real-world trigger a person would hit, and where you would fix it.
+Name the contributing merges, why each alone was insufficient, what breaks, the exact input or state, the real-world trigger a person would hit, and where you would fix it.
 If you cannot write that first line, say so plainly and say what state the defect needs;
 the caller files those rather than fixing them, so an honest "only reachable at X" is more useful than a symptom you had to invent.
 - **Suspicions** — separate and explicitly unproven, each with the input or state you would try first to reproduce it; the caller makes that attempt.

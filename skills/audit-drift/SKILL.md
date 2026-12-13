@@ -13,12 +13,6 @@ This audit follows the sections of [the `audit-shared` skill](../audit-shared/SK
 Start by reading the project's local contract as its "Read the contract" section describes.
 The `propose-rework` skill uses the describer brief by name; rename it only together with that skill.
 
-## What drift is
-
-Code that no longer serves the owner's intent although every change on the way was locally reasonable:
-a reason that moved while the code it justified stayed, or a reason that never paid for that code.
-The auditor brief lists its kinds and typical shape.
-
 ## Choose the scope
 
 The text after the invocation names one area (`$ARGUMENTS` in Claude, the text after `$audit-drift` in Codex):
@@ -29,19 +23,19 @@ Read each area's intent record as its "Read the intent records" section describe
 
 ## Per area, two agents in parallel
 
-Both read-only, on the primary branch fetched fresh from its remote, since a local one may be stale.
-Pass each its brief from `references/` and the area, and tell them never to swap any shared installed build.
-The auditor also gets the area's intent record and the project's stakes record; the describer gets nothing else.
+Both read-only at the pinned revision. Give each its brief from `references/` and the area. Never swap a shared build.
+The auditor gets the intent and Stakes records. The describer gets nothing else.
 
 - **Describer** (`references/describer.md`): writes how the area BEHAVES from the current code alone,
   blind to history on purpose, so it reports what the code does rather than what anyone meant.
-- **Auditor** (`references/auditor.md`): traces the area's mechanisms to the PRs that added them and asks whether each reason still holds and ever paid for the mechanism.
+- **Auditor** (`references/auditor.md`): works backwards from today's needs, then checks each mechanism against the reason it was added.
 
-The auditor's work is consequential judgement; the describer's is lighter.
-Run a few areas at a time rather than every agent at once, so each area's results are verified while the next ones run.
+Run a few areas at a time. Separately follow `audit-shared`'s "Test the workflows" section across their boundaries.
+Compare the resulting observations with the blind descriptions, recorded promises and what the auditor would build today.
 
 ## Verify, then sort
 
+Follow `audit-shared`'s "Track findings" section.
 Verify every finding against the primary branch before it goes anywhere, a necessity row's line counts included:
 an auditor's line numbers drift, and its "dead" can be a caller it missed.
 
@@ -54,12 +48,9 @@ Then sort what survived:
   or it has a consequence the owner would notice.
 - **Necessity rows:** sort each simplification or cut in the auditor's table as the global preferences say of what a project guarantees.
   One that is yours to decide joins the area's mechanical issue.
-  The owner's go into the report as a table, largest removal first and ten rows at most, saying for each what the owner would see when the case occurs;
-  rows past ten go in the area's grouped issue, marked as the owner's.
-  That table counts as one of the area's questions: the owner takes it whole or strikes rows.
+  Put the owner's in a table, largest removal first. Show what they would see in each case. Recommend the set and let them strike rows.
 
-**Never hand the owner a raw description**; a long page comes back mostly "fine".
-Keep at most five questions per area, each answerable yes or no, each with what you would do on either answer.
+Group related owner decisions across areas. Give the consequence of either answer and a recommendation. Leave raw descriptions out.
 
 ## Report, fix what needs no answer, and record the answers
 

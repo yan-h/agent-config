@@ -9,9 +9,8 @@ disable-model-invocation: true
 **The owner starts this.** A session that suspects a wrong premise says an audit looks due and stops there;
 it does not run the procedure below by hand instead.
 
-This audit uses [the `audit-shared` skill](../audit-shared/SKILL.md)'s "Read the contract", "Read the intent records", "Map the areas" and "Record the answers" sections, installed beside this one;
-if it is not installed, say so and stop.
-Start by reading the project's local contract and its intent records as the first two describe.
+Follow the named sections of [`audit-shared`](../audit-shared/SKILL.md). If missing, say so and stop.
+Start with "Read the contract" and "Read the intent records".
 The `propose-rework` skill uses the rules and the tester brief by name; rename them only together with that skill.
 
 ## What this audit is
@@ -19,7 +18,7 @@ The `propose-rework` skill uses the rules and the tester brief by name; rename t
 It asks whether a group of decisions shares a premise that a different design would not need.
 It has no bar that a change must already have paid for the cost: a candidate may come from the goals alone, from prior art, or from what would change the cost class.
 
-**Every recorded decision is open here, as is every guarantee the owner has not rated must keep;** a candidate an attack breaks is reshaped before it is cut down.
+**Every recorded decision is open for investigation, subject to must-keeps.** Reshape a broken candidate before cutting it down.
 [The rules](references/rules.md) say what that means and how a candidate is judged; read them completely, and give every agent that file.
 
 The output is tested rework candidates for the `propose-rework` skill. This audit changes no code beyond scratch probes.
@@ -28,8 +27,8 @@ The output is tested rework candidates for the `propose-rework` skill. This audi
 
 **Cost.** A run is 30 to 40 agents of about 260k tokens each, inventory agents and red teams included, besides the coordinating session; invoking the skill is the owner accepting a run of that order.
 State the number of agents before the inventory and before each wave, so the owner can interrupt,
-counting one inventory agent per area and one red team for each form the verdict rests on in the last round below.
-Run both waves or neither: the first wave alone ranks confidently and wrongly, with four of one run's top five later defeated or cut to a third or less.
+counting workflow investigators, one inventory agent per area and one red team for each form the verdict rests on in the last round below.
+Run both waves or neither, since the strongest early candidates often fail under attack.
 
 **Where the report lives.** The run writes to the tracker: one tracking issue, each agent's report as a comment on it, an issue for each defect reproduced on the way, and later rewrites of the tracking issue's body.
 Without a tracker, the report is a Markdown file in the repository with each agent's report as a file beside it,
@@ -39,10 +38,8 @@ on a branch, as a draft pull request where the project has them, and a defect is
 Do not pass them to the readers, who would anchor on them. Use them between the waves:
 an earlier decline, defeat or set-aside settles a candidate only while its recorded reason holds here.
 Neither a decision or guarantee this audit holds open nor an audit's or review's weighing of upfront effort is such a reason;
-the owner's own reason is, whichever process showed the owner the candidate, unless that reason is a guarantee the owner has not named must keep in this run.
+the owner's own reason is, whichever process showed the owner the candidate, unless the owner has since reopened the question.
 A settled candidate is raised again only with evidence that was not there before, and says what changed.
-
-Size each agent as the global preferences say: the red teams and the stances' designers are the consequential judgement; fact-finding is lighter.
 
 ## Choose the scope
 
@@ -50,8 +47,7 @@ The text after the invocation names one area (`$ARGUMENTS` in Claude, the text a
 Take the area map as the `audit-shared` skill's "Map the areas" section describes.
 Split an area too large for one reader to read whole along its own seams.
 
-With one area named, its readers and every stance work inside it;
-a premise that crosses its boundary is reported as seen and out of scope.
+With one area named, follow its premises and outcomes across boundaries. Leave unrelated work out.
 
 If the `audit-maintainability` skill is installed, run the history map in its directory as its "Map where change lands" section describes,
 once for the project and once per area, and hand each reader its slice: a reader that counts history by hand splits every renamed file's history in two.
@@ -63,28 +59,23 @@ the measurements earlier audits made of the area (sizes and costs, not their can
 Size it as judgement, not lookup: the guarantees that matter most are often ones no record states.
 Merge the lists, keeping a product-wide guarantee once.
 
-Then show the owner the merged list in chat, area by area, largest first, with the recorded ratings shown as standing unless the owner changes one,
-and ask one thing: which must be kept, and what form the owner would accept instead, since an accepted form has opened a redesign a flat must-keep would have blocked.
-Every guarantee the owner does not name stays unrated, and comes back to the owner only through the guarantee question below.
-The owner may rate more now, but is not walked through the list one guarantee at a time: the guarantee question asks later, with a reader's size in hand, and only for guarantees a candidate touches.
-Do not ask for the run's tolerances; take them only where the owner states them, departing from the standing preferences in the global file and the project contract:
-what counts first, how much machinery an edge case may keep, how loose performance targets may be, and how much change in output is acceptable.
+Combine the inventory, standing ratings and volunteered answers into a ratings file in user terms, including accepted substitutes and any tolerances stated for this run. Omit code pointers to avoid anchoring the clean-room designer.
+Mark new or conflicting ones unresolved and flag conflicts with must-keeps. Investigate alternatives without assuming permission to give anything up.
+Save consequential questions for the report, with measured losses and the simplification each would buy.
 
-Write the ratings file: each guarantee in user terms with its rating, or marked unrated, and any accepted form, then any tolerances the owner stated.
-Leave out the inventory's code pointers, which would anchor the clean-room designer. Every later agent gets the file's path.
-Record each rating the owner gave in the intent record of every area the guarantee touches, as the `audit-shared` skill's "Record the answers" section describes but with no index to tick;
-record a don't-care as open to giving up in a rework, not as leave to remove the guarantee outside one. The run's tolerances are not recorded there.
-When the owner changes a rating, update the file and the record before the next agent starts, and recheck the candidates that rested on the old rating: the owner has reversed one within a session.
+Record explicit ratings in each affected intent record under `audit-shared`'s "Record the answers" section. A don't-care permits considering removal in a rework. Run-specific tolerances stay in the file alone.
+On a changed rating update the file and records, notify affected agents and recheck dependent candidates.
 
 ## First wave: readers who propose
 
 Read [the reader brief](references/reader.md) and [the stances](references/stances.md) completely before delegating.
-Give each agent the paths of the rules, of its brief and of the ratings, not their contents, with the owner's standing preferences from the project contract and the global preferences, and a path for its report.
+Give each agent its brief, the revision and the paths of the rules and ratings, with the owner's standing preferences from the project contract and the global preferences, and a path for its report.
 Do not ask for fewer or surer candidates than its brief does: a brief asking only for survivors had to be amended mid-run.
-Run all of them in parallel:
+Run these in parallel:
 
 - **One reader per area,** with the area's paths, docs and history slice.
   Give it questions to hold, not your own guesses at its answer: an agent handed a hypothesis returns it confirmed.
+- **Workflow investigators** following `audit-shared`'s "Test the workflows" section. Include cases crossing the areas and check outcomes a proposed guarantee would predict. Keep candidate designs and earlier verdicts from them.
 - **One agent per stance,** told which section of the stances file is its own, with the whole history map for the process and decision-history stances.
 
 Each report lists what its agent read whole. From those lists, find the subsystems no one read, and send a reader to each that matters:
@@ -97,36 +88,28 @@ Agreement among readers is weak evidence: they read the same records.
 Group the candidates by the premise each questions, across areas, and set aside what earlier runs settled.
 Check each report's central claims yourself by reading the cited lines; a search that matches a word is not a check, and has put false statements to the owner.
 
-Write the groups to a file. It is the write-up the second wave is given, and what you tell the owner:
-candidates under test, not a ranking, with the number of agents the second wave will use.
-Ask the guarantee question for the groups that will be tested, then start the wave.
-
-## The guarantee question, before any attack
-
-No form goes to a red team while a guarantee it gives up is unrated or flagged unclear.
-For those forms only, show the owner what each gives up, with the sizes readers reported, and what each must-keep has ruled out so far, so the owner can release one;
-then ask the question asked before the first wave: which must be kept, and in what form.
-What is shown and not named becomes "would trade (not named)" in the ratings file, not in the intent records, since the owner rated nothing.
-Ask it before the second wave and before the last round. A rating changed here is handled as "Rate the guarantees" says.
+Write the groups, independent workflow observations and evidence gaps to a file for the second wave.
+Tell the owner what is under test and the agent count. Leave rankings until after the attacks.
 
 ## Second wave: test, and reshape what breaks
 
 Read [the tester brief](references/tester.md) completely before delegating.
 Give each tester the paths of the rules, of that brief and of the ratings, the write-up, the reports behind its group, its task, a directory for outputs and a path for its report.
 
-- **One red team per premise group that holds a strong or plausible candidate:** one agent, with the single job of defeating it against the code.
+- **One red team per premise group that holds a strong or plausible candidate:** challenge its necessity as well as whether it works.
   A group with only speculative candidates is listed in the report as untested.
 - **An experiment, wherever the product can already answer:**
-  - a profile before trusting an inferred split or ratio: one "about 5 times" measured 1.6;
-  - an emulation with features the product already has, which has run and timed a candidate on two existing settings;
-  - a scratch prototype for a candidate that proposes a new check or mechanism, run against historical defects reintroduced on purpose, since a proposed check has caught none of them before being extended;
+  - competing disposable implementations under the same real workload where the comparison could reverse the choice, checking capabilities and change costs alongside timings;
+  - a profile before trusting an inferred split or ratio;
+  - an emulation using existing features where it represents the change faithfully;
+  - a scratch prototype of a proposed check or mechanism against deliberately reintroduced historical defects;
   - a rendering of every real case, for the owner to look at, where the question is taste.
 - **Fact-finding** for each "not checked" item a candidate rests on.
 
-An agent that writes scratch code works in its own worktree. Long builds, and every timing a verdict rests on, stay in the coordinating session.
+Give each agent writing scratch code its own worktree. Keep long builds and decisive timings in the coordinating session. Time serially with other intensive work paused.
 
 Check what comes back as you checked the readers.
-Reproduce every defect an agent reports before telling the owner, and file each that reproduces as its own issue.
+Follow `audit-shared`'s "Track findings" section. Reproduce each reported defect before reporting it as such and file each confirmed defect once.
 Check a defeat's central claim too: a red team is an agent handed a hypothesis, and a false defeat stays in the report as a reason not to propose something again.
 
 A prototype worth keeping goes on a branch as a draft pull request, which the report lists, not in a worktree that can be reclaimed.
@@ -136,20 +119,18 @@ A prototype worth keeping goes on a branch as a draft pull request, which the re
 Take each red team's verdict in turn:
 
 - **Defeated on the problem:** the candidate ends. Where the reason is the owner's, say where it is recorded.
-- **Gives up a guarantee:** judged by its rating as the rules say; a would-trade one is a yes/no question for the owner in the report, with what goes with it, and an unrated or unclear one goes to the guarantee question before the form's next attack.
+- **Gives up a guarantee:** apply the rules. Carry consequential unresolved trades into the owner's batch with their sizes and any substitute.
 - **Conditional:** combine it with the piece it names.
 - **Breaks, with no answering shape found:** look for the answer among the other candidates' pieces before setting it aside with the attack recorded.
-- **Smaller form:** it is the candidate where the red team showed it leaves nothing lasting in place; otherwise restore the full form and say what the smaller one leaves.
+- **Smaller form:** compare both under the rules. Show what the smaller leaves in place.
 
 Build the combined forms whose pieces answer each other's objections.
 A reshaped or combined form is a new candidate, whoever designed it. Send one fresh red team, briefed as in the second wave with the current ratings file, at each form the report's verdict would rest on,
 aimed at what the form adds or revises and what that touches; a combined form is attacked whole, since one combined rework never was.
 State the running total of agents before the round.
 
-A form holds when its attack changes nothing the owner would decide: what it finds is work `propose-rework` would do in designing the form,
-not an attack on the problem, a lost must-keep, or a guarantee given up that is unrated or unclear.
-A would-trade guarantee it gives up is a question in the report and does not stop it holding, and neither does any other new or reworded question for the owner that leaves the form as it was.
-"Survives in a new shape" is a reshape, not a hold.
+A form holds if the attack leaves the problem and design standing and keeps must-keeps. Mark dependence on owner choices explicitly, including unresolved ratings.
+A new risk, mechanism or combination needs an attack. Rewording a question or filling in implementation details leaves the same form.
 Each form is attacked once here, and further rounds belong to `propose-rework`:
 a form that does not hold is reported open, with its attack, the shape that would answer it and what the next attack would aim at, and goes to that skill as a standing candidate does.
 Where that shape removes less than the form attacked, report the two side by side, unless it is a smaller form the verdict above accepts: reshaping toward what survives is the shrinking the rules warn of.
@@ -160,24 +141,21 @@ Every other reshaped or combined form is marked untested wherever it appears.
 
 Written as the current state:
 
-- **Verdict first,** in a few lines, then what to do next, in order.
-- **Decisions that are the owner's,** each answerable yes or no, with what happens on either answer.
-- **The ratings,** with what each would-trade and don't-care guarantee was found to cost, which candidates gave it up,
-  and what each must-keep ruled out, marked untested where nothing attacked it: the rating that limits the audit most is otherwise the one whose price the owner never sees.
-- **Each standing candidate:** the premise, what it costs today with evidence, the target, what it removes, what it loses,
-  each record it supersedes with the reason that no longer holds, what was tested and how, what is untested, and which reader or stance proposed it.
+- **Integrated verdict first,** then what to do next, in order.
+- **One decision batch.** Recommend an answer to each consequential trade. Show the outcomes on each answer, including open ratings. Never infer a rating from silence.
+- **The ratings,** including inventory gaps, disputed estimates, what each guarantee costs, what it rules out and which candidates would give it up. Mark untested claims.
+- **Each standing candidate:** the premise, evidence of today's cost, the target, what disappears and what replaces it, losses, confidence, estimated scope,
+  how it treats each superseded record under the rules, what was tested and how, what is untested, and which reader or stance proposed it.
 - **Defeated or set aside,** one line each with the reason, so it is not proposed again unchanged.
 - **Load-bearing and right:** what no candidate touches and why.
 - **Measurements,** issues filed on the way, open prototype pull requests, and what nobody checked.
-- **How the rating went:** how many must-keeps the owner named before the first wave, whether the inventory had earlier audits' measurements, and where readers' sizes disagreed with the inventory's;
-  the inventory gets those measurements because both areas rated so far had them, so inventories without them are untested, as is naming only must-keeps up front.
 - **Record:** the area map, each agent's report unedited, and where local outputs are.
 
 Write what stands, not how the audit got there: a report patched with corrections had to be rewritten.
 When a later round or a new instruction from the owner changes the verdicts, rewrite the report, and keep the earlier text apart from it, marked superseded: on a tracker, as a comment.
 Open your next message to the owner with anything you told them that turned out wrong.
 
-A standing candidate goes to `propose-rework` with its section of the report and its outcomes named; offer the invocation.
+Offer `propose-rework` for a standing candidate. Link its outcomes, evidence, current ratings and unresolved choices from its report section. Separate run-specific tolerances from standing answers.
 When the owner answers, record each answer as the `audit-shared` skill's "Record the answers" section describes, in the intent record of every area the candidate touches;
 a declined candidate is recorded there with the owner's reason, in the owner's words.
 This report has no index to tick: rewrite the answered decision's line in the report instead.
