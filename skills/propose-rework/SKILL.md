@@ -11,10 +11,7 @@ If it names no outcome — what should become cheaper, faster, or impossible to 
 If it names a design, the outcome that design serves is the target and the named design is one option:
 a target written as a design once never considered the option the owner then chose.
 
-This skill borrows from three skills installed beside it; if any is not installed, say so and stop.
-From `audit-drift`: the describer brief. From `audit-shared`: the "Record the answers" section.
-From `audit-premises`: [its rules](../audit-premises/references/rules.md), for what a guarantee is, how each rating judges a design and how a broken design is reshaped,
-and its tester brief.
+Use [`audit`](../audit/SKILL.md)'s "Record the answers" section, [decision rules](../audit/references/rules.md) and linked briefs. If missing, say so and stop. Borrowing these instructions starts no audit.
 
 Read the project's local contract before starting, with its roadmap, recorded decisions, the owner's standing preferences, and the intent records of every area the rework touches.
 A recorded decision the rework collides with is weighed, and superseded or put to the owner, as the global preferences say.
@@ -39,13 +36,13 @@ Reuse the evidence from any audit after checking it still holds on the primary b
 ## Map what exists, in parallel
 
 Run one read-only agent, the describer, while you read the design yourself:
-the describer brief of the `audit-drift` skill (`references/describer.md` in that skill), applied to the part being reworked.
+the [blind description brief](../audit/references/describer.md), applied to the part being reworked.
 For an internal part, the behaviour to describe is what its callers observe at its interface.
 An earlier audit's describer report on the part serves instead while the code it describes is unchanged.
 
 The proposal and the spike's outputs go to the tracker; without one, they go in a Markdown design document on a branch, as a draft pull request where the project has them.
 
-Do not rate guarantees up front or ask for tolerances. A rating stands only where the intent records hold one or a candidate from `audit-premises` arrived with a ratings file, and a tolerance only where the owner gave it for this work. Exclude audit-only tolerances.
+Do not rate guarantees up front or ask for tolerances. A rating stands only where the intent records hold one or the owner supplied it in the audit, and a tolerance only where the owner gave it for this work. Exclude audit-only tolerances.
 Every other guarantee is open as the rules say, and one the target gives up is judged as "Behaviour that changes" says.
 
 ## Design
@@ -86,9 +83,9 @@ Compare the describer's account with the target. Every difference is one of:
 
 ## Attack the design
 
-Start fresh red teams with `audit-premises`' tester brief and rules, telling each that it is the red team, that its candidate is this design and the write-up is the design document, and giving it
+Start fresh red teams with the [tester brief](../audit/references/tester.md) and decision rules. Give each
 the current ratings and applicable tolerances, the design, the spike's results, the behaviour differences and a path for its report, not your reasoning:
-one on the whole design, and one on each piece the verdict rests on that could fail alone. State the number of agents before each attack.
+one on the whole design, and one on each piece the verdict rests on that could fail alone. State the number of agents before each attack. Include relevant owner excerpts and issue evidence in briefs for offline reviewers.
 On trial (#152), where `codex` runs, a Codex pass also attacks the whole design, a skip or failure reported: `design-review`'s `scripts/review-pass codex`, with the commit the design reads as head and base and a brief file holding the whole-design brief, noting there is no diff; Codex found defects Claude red teams missed.
 Check each attack's central claim against the code yourself before acting on it,
 and check that each test the design relies on runs in CI: one design's loading-screen tests returned early there.
@@ -138,7 +135,7 @@ Lead with a one-line verdict — do the rework, do the smaller change, or leave 
 - **Open work and side findings:** what happens to each open issue and pull request on the part, and the places the describer found where code and its comments disagree, which are worth fixing whatever the verdict.
 
 A step that rests on an unanswered question does not start.
-When the owner answers, record the answers as `audit-shared`'s "Record the answers" section describes; this report has no index to tick.
+When the owner answers, follow `audit`'s "Record the answers" section.
 
 Change no code beyond the spike.
 If the owner takes the proposal, offer to carry out the whole migration from a fresh session, not this run's context, which the owner once stopped a builder for using, by the project's procedure for multi-PR work,

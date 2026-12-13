@@ -142,9 +142,12 @@ this public repository.
 
 ## Included skills
 
-- `audit-merges` — trace interactions across a merge range, including changes
-  in disjoint files. Reproduce and repair integration defects and follow up
-  on eligible filings. Owner-invoked.
+Start with **`audit`** for general maintenance. Name a goal or area to focus it, or leave it open for a product-wide investigation.
+The three audit commands are owner-invoked. None grants merge permission.
+
+- `audit` — follow complete user activities, check guarantees against independent evidence and compare simpler designs. Covers drift, maintainability and premises in one investigation. Publishes findings and one decision batch. Mechanical fixes require a request. Implementing a redesign needs separate approval.
+- `audit-performance` — profile a workload or the product, measure capacity and peaks and remeasure local behaviour-preserving fixes made during the run.
+- `audit-merges` — inspect interactions in a landed range. Repair confirmed integration defects and follow up on eligible filings.
 - `sweep-issues` — fix and merge every open issue that needs no owner input,
   asking simple decisions up front and reporting the rest. Owner-invoked, and
   invoking it grants merge permission for the run.
@@ -157,27 +160,6 @@ this public repository.
 - `design-review` — review a change for correctness and for whether another
   design would leave less long-term debt. Read-only; the owner picks which
   alternatives to take.
-- `audit-drift` — compare what users need today with a blind account of
-  what the product does, then check the original reasons for keeping it.
-  Propose cuts and record the owner's answers. Owner-invoked.
-- `audit-performance` — measure whole workloads, transitions and recurring
-  capacity costs. Remeasure local fixes and report behavioural trades and
-  architectural alternatives. Owner-invoked.
-- `audit-maintainability` — examine the cost of changing, understanding and
-  running the design, including stable mechanisms. Compare removal and
-  redesign against real capabilities and representative changes. Owner-invoked.
-- `audit-premises` — explore designs made possible by revisiting decisions
-  and guarantees. Inventory guarantees and reuse ratings. Area readers,
-  independent investigators and six cross-cutting stances inform proposals.
-  Experiments and red teams challenge them, including combinations.
-  Bring consequential trades together for the owner. Two waves and a last
-  round, several million tokens. Owner-invoked.
-- `audit-shared` — sections the five audits follow by name. Investigators
-  trace complete user activities and challenge the checks used as evidence.
-  One register tracks findings through verification. Drift and maintainability
-  make fixes on request. Performance fixes local costs with measured gains.
-  Merge audits repair interactions. Premises produces proposals. Merging
-  requires the owner's own request. This skill is internal.
 - `propose-rework` — compare reworking a design, a smaller change and
   keeping it. Test decisive assumptions in scratch, have fresh red teams
   challenge the design and plan the fewest steps to one cutover. Changes

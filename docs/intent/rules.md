@@ -1,7 +1,7 @@
 # Intent record: the rules
 
 The owner's answers about this repository's own rules: the global files, the
-authoring contract and the skills. One line per decision, as the `audit-shared`
+authoring contract and the skills. One line per decision, as the `audit`
 skill's "Record the answers" section says. Nothing the owner did not answer is here.
 
 ## Growth
@@ -46,12 +46,13 @@ skill's "Record the answers" section says. Nothing the owner did not answer is h
 - **Fixes swept from a drift or maintainability audit.** They get the design pass, as performance fixes do. 2026-11-14, #103 (C1); in #104.
 - **Proving that shorter audit text finds the same things by replaying a past audit.** Dropped as too expensive ("stop the expensive verifications"); the same brief also did not reproduce its own findings. The change that condenses them (#110) is gated instead on a line-by-line trace of the old text into the new and a read of existing transcripts for whether each method step ran; no further replays or pooled runs. 2026-11-14, #110 (1).
 - **The audits' shared text.** Moved word for word into one place, with every difference between the copies listed; then cut by a list with word counts that he takes whole or strikes from. 2026-11-14, #110 (2).
-- **The audit commands.** Today's five are kept, for now. 2026-11-14, #110 (3).
+- **The audit commands.** Today's five are kept, for now. 2026-11-14, #110 (3). Reopened below.
 - **`audit-premises` and `audit-merges` in that change.** Premises comes under the shared text, and its length waits for a draft; the merge audit's wording is left alone. 2026-11-14, #110 (4).
-- **Audit redesign.** Keep the five commands. Combine area surveys with independent end-to-end investigations, challenge the checks, compare simpler designs on realistic work and track findings together. Bring consequential decisions in one batch. 2026-12-12.
+- **Audit redesign.** Combine area surveys with independent end-to-end investigations, challenge the checks, compare simpler designs on realistic work and track findings together. Bring consequential decisions in one batch. 2026-12-12.
+- **Audit structure.** Reopen the five-command decision for a complete overhaul. Judge the system by how well it helps maintain the owner's projects. 2026-12-12, reopening #110 (3) and the initial redesign.
 
 ## Rework skills
 
 - **`propose-rework` rating guarantees up front, and either rework skill asking for tolerances.** Dropped; tolerances are taken only when he states them. `audit-premises` keeps its rating step until a run has tested it. 2026-11-14, #103 (E1); in #104. Superseded for premises ratings by the next entry.
 - **Premises ratings.** Keep the inventory and reuse recorded ratings. Investigate unrated guarantees without assuming consent. Ask about consequential losses with the recommendation. 2026-12-12.
-- **Attack rounds in `audit-premises`.** One per form; further rounds belong to `propose-rework`. 2026-11-14, #103 (E2); in #104, and the round cap is tracked in #89.
+- **Attack rounds in `audit-premises` (now `audit`).** One per form; further rounds belong to `propose-rework`. 2026-11-14, #103 (E2); in #104, and the round cap is tracked in #89.
