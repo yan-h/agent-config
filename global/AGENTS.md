@@ -55,8 +55,8 @@ Where the record pays, write it unless I chose to go without; where it does not,
 List each case you or a reviewer raised and left unprotected, with its cost, in the PR description or audit report, where I can strike it.
 A correction that adds no such code is not held to this test.
 
-Existing behaviour is protected only by a recorded decision, my answer in an intent record (kept as the `audit-shared` skill says),
-a guarantee I rated must keep under `audit-premises`, or the stakes record.
+Existing behaviour is protected only by a recorded decision, my answer in an intent record (kept as the `audit` skill says),
+a guarantee I rated must keep, or the stakes record.
 Any other, and any requirement an agent took from it, yields to the simpler design unless the change is mine as above; a requirement in my own words changes only by asking me.
 
 ## Writing code

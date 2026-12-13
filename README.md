@@ -142,10 +142,12 @@ this public repository.
 
 ## Included skills
 
-- `audit-merges` — inspect a combined merge range for defects that emerge
-  only when otherwise-correct branches interact, and fix, without merging,
-  what it filed that needs no owner input. Owner-invoked: a session
-  never starts one for itself, and a host that can enforce that should.
+Start with **`audit`** for general maintenance. Name a goal or area to focus it, or leave it open for a product-wide investigation.
+The three audit commands are owner-invoked. None grants merge permission.
+
+- `audit` — follow complete user activities, check guarantees against independent evidence and compare simpler designs. Covers drift, maintainability and premises in one investigation. Publishes findings and one decision batch. Mechanical fixes require a request. Implementing a redesign needs separate approval.
+- `audit-performance` — profile a workload or the product, measure capacity and peaks and remeasure local behaviour-preserving fixes made during the run.
+- `audit-merges` — inspect interactions in a landed range. Repair confirmed integration defects and follow up on eligible filings.
 - `sweep-issues` — fix and merge every open issue that needs no owner input,
   asking simple decisions up front and reporting the rest. Owner-invoked, and
   invoking it grants merge permission for the run.
@@ -158,44 +160,10 @@ this public repository.
 - `design-review` — review a change for correctness and for whether another
   design would leave less long-term debt. Read-only; the owner picks which
   alternatives to take.
-- `audit-drift` — audit every area of a project, or one named area, for drift
-  from the owner's intent: machinery whose reason has gone or that the
-  project's stakes record does not pay for, frozen values, tests guarding a mechanism, stale
-  prose. Reports a few yes/no questions per area, and a table of mechanisms
-  to cut, in a piecemeal tracking issue and records the owner's answers in
-  per-area intent records. Owner-invoked. When the owner asks, it,
-  `audit-performance` and `audit-maintainability` also fix and merge what
-  needs no answer.
-- `audit-performance` — audit every workload of a project, or one named area
-  or workload, for costs a user would notice. Measures before reading code,
-  proves each finding with a measurement, fixes the local ones with numbers
-  before and after, and reports behaviour-changing trades as questions and
-  larger changes as rework candidates. Owner-invoked.
-- `audit-maintainability` — audit every area of a project, or one named area,
-  for structure that makes its actual changes costly, citing the commits that
-  paid for it. Files mechanical cleanups and ranks rework candidates by lasting
-  net benefit. Owner-invoked.
-- `audit-premises` — audit a project for overhauls that become possible if
-  recorded decisions may be superseded and behaviour guarantees given up. The
-  owner names which guarantees an inventory finds must be kept, and the rest
-  stay open; area readers and six cross-cutting stances propose; red teams,
-  experiments and fact-finding test; a candidate whose shape an attack breaks
-  is reshaped before it is cut down, and each reshaped form is attacked once,
-  further rounds left to `propose-rework`.
-  Reports tested candidates for `propose-rework` as one current-state
-  document. An inventory, two waves of agents and a last round, several
-  million tokens.
-  Owner-invoked.
-- `audit-shared` — the sections the drift, maintainability, merges,
-  performance and premises audits follow by name: the area map, intent records, the tracking
-  issue's layout, sweeping an audit's fixes, and recording the owner's
-  answers. Not a command: hidden from Claude's menu and never loaded on its own.
-- `propose-rework` — design one large rework, from an audit's candidate or a
-  named problem, as a costed proposal: the design starts from the outcome, a spike tests the
-  riskiest assumption, and fresh red teams attack the design, which is
-  reshaped before it is cut down. Reports a target, a smaller change and doing
-  nothing, behaviour changes as plain owner questions, and a lean incremental
-  migration. Changes no code beyond the spike.
+- `propose-rework` — compare reworking a design, a smaller change and
+  keeping it. Test decisive assumptions in scratch, have fresh red teams
+  challenge the design and plan the fewest steps to one cutover. Changes
+  no code beyond the experiments.
 - `api-second-opinion` — `ask-api`, a command that sends a design question,
   second opinion or review with chosen context to Claude Fable (or another
   model) over the API, billed to API credits rather than the subscription,

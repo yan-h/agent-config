@@ -1,7 +1,6 @@
 # Performance surveyor brief
 
-Find where one workload or area spends time or memory a user would notice,
-and return candidates the calling agent can measure.
+Locate measurable delays and recurring costs. Return candidates for the calling agent to measure.
 
 You are read-only: no edits, commits or pull requests.
 You may profile to locate cost, but the calling agent takes the timings that decide findings;
@@ -13,10 +12,7 @@ Build only in a temporary directory of your own, removed when you finish, and ne
 Read the profile you were given and name where the time and memory go for this workload.
 Check what each profiled variant actually changed before trusting its delta:
 a setting that no longer exists, or a configuration that fell back to defaults, measures something else.
-Then establish which stages of the pipeline overlap and which one the user waits on;
-a stage's share of the frame says nothing until you know whether it is on the critical path.
-Read the code on that path first.
-A slow pattern off the hot path is not a finding, however slow it looks.
+Separate stages delaying completion from concurrent work consuming capacity. Trace the most expensive of each. Look for peaks, idle costs and growth with more simultaneous instances.
 
 ## What found things
 
@@ -26,7 +22,7 @@ A slow pattern off the hot path is not a finding, however slow it looks.
    Before proposing a cache, find out how often the input actually repeats,
    and what invalidates it: a stale cache is a correctness bug.
 3. **The shape of I/O:** per-item requests where one batch would do, blocking I/O on an interactive thread or event loop.
-4. **Memory:** copies where a view would do, collections that only grow, dead data kept alive.
+4. **Memory:** retained buffers, allocation peaks, unnecessary copies and growth.
 5. **Concurrency:** contention, independent work done serially.
 6. **Startup:** work done eagerly for features the session may never use.
 7. **GPU work.**
@@ -38,9 +34,8 @@ A slow pattern off the hot path is not a finding, however slow it looks.
 
 ## Return to the caller
 
-- **Candidates**, ranked by the gain a user would notice:
-  what they would notice, the workload size where it matters and the cost you expect there, `file:line`, the evidence,
-  how the calling agent can measure it, the fix, and whether that fix changes anything a user could observe.
+- **Candidates**, ranked by latency, throughput or capacity gained. Give the workload size where it matters and the cost you expect there, `file:line`, the evidence,
+  how to measure it, what work could disappear, and what output or capability might change.
   Mark the ones whose fix needs a data-model, interface or cross-area change.
 - **Suspicions**, with the measurement that would settle each.
   A candidate whose cost you cannot tie to the profile or to a size the product reaches is a suspicion.
