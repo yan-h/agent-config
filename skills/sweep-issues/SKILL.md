@@ -24,52 +24,42 @@ Read the project's local contract first: worktrees, branch and PR conventions, g
 
 ## Triage
 
-Read every issue in scope, with its comments and linked PRs, and sort each into one of three groups.
+Read each issue, its comments and linked PRs. Apply `review-and-merge`'s "Weigh a fix" section. Recheck audit evidence and the expected behaviour against the current code and owner decisions.
+If an agent-filed issue asks for protection Stakes do not justify, check for a simpler correction or an owner decision. If neither remains, close it citing Stakes and list it in the report.
 
-- **No input:** the right fix is clear from the issue, the code, and the project's stated direction.
-- **One simple decision:** a single choice between concrete options stands between the issue and a fix.
-- **Needs input:** anything open-ended, or anything touching the areas below beyond what the owner's own words already settle, as `review-and-merge`'s "Review" section counts them.
+- **No input:** the code and project direction settle the fix.
+- **One simple decision:** one choice between concrete options.
+- **Needs input:** open questions, uncertainty or decisions reserved to the owner.
 
-An issue an agent wrote asking for code the project's stakes record does not pay for, as the global preferences say of what a project guarantees, is in none of them: close it, citing the stakes record, and list it in the report.
-
-The owner weighs in on user-visible behaviour and design, removing features or options,
-file formats, public interfaces, dependencies, anything that conflicts with the roadmap, and a collision with a recorded decision where the global preferences make it the owner's.
-When unsure, the issue is not a no-input issue.
-
-Ask every simple decision in one message, each with its options and a recommendation.
-Start the no-input work without waiting for the answers; answered issues join it.
-
-A fixed issue closes only when its fix merges.
+Reserve user-visible behaviour and design, lost features or options, file formats, public interfaces, dependencies, roadmap conflicts and decisions the global preferences reserve for the owner. Count only the owner's own words as settling them, as `review-and-merge`'s "Review" section describes.
+Batch simple choices with options and recommendations. Start settled work immediately. Answered issues join it.
+Close fixed issues only on merge.
 
 ## Plan
 
 Group the issues into branches by the global guidance on splitting work.
-Record which merges must precede which, including dependencies on PRs outside this sweep.
+Record merge dependencies, including outside PRs. Identify fixes needing design review under this skill's "Review" section.
 
 ## Fix
 
 Implementers run fast checks, and the coordinating session runs the full gates.
 
-Keep each branch to its issues.
-Implementers and reviewers report other problems they find to the coordinating session rather than fixing them in passing.
-The coordinating session triages each one by the same bar:
-a small no-input fix joins the sweep, on a branch chosen the same way;
-anything else is filed as an issue.
-
-If a fix turns out to need a decision after all, stop that issue, leave its branch as a draft PR, and ask.
+Keep branches in scope. Implementers and reviewers refer discoveries to the coordinator for the same triage. Small settled fixes join the sweep. File other discoveries.
+If a decision emerges, pause that issue, leave its PR in draft and ask.
 
 Stop only processes this session started, by PID: a pattern kill such as `pkill -f` also stops sibling worktrees' gates.
 
 ## Review
 
-Decide whether each branch needs a review as `review-and-merge`'s "Decide whether to review" section describes;
-an implementer who reported uncertainty is a reason to review.
-A review runs only the correctness passes (host and other hosts') from that skill's "Review" section, without design:
-a sweep takes only clear fixes, so a design question means misclassification and goes to the owner.
+Apply `review-and-merge`'s "Decide whether to review" section to each actual diff, including fixes made during review. Implementer uncertainty also warrants review.
+When warranted, follow its "Review" section with host and other hosts' correctness passes. Include design for audit repairs, even when filed separately, and for any fix meeting “Design required”. Other mechanical fixes need correctness alone.
+If design first becomes necessary during review, run the missing design passes on the whole revised PR alongside the correctness re-read.
+
+Use the combined gate below in place of per-PR gates. Exclude PRs with unresolved owner choices or a host rethink verdict and PRs depending on them.
 
 ## Merge
 
-Merge the sweep's PRs as one set, in the planned order, as the global rules say of a set and `review-and-merge`'s "Wait for the checks" and "Merge" sections describe.
+Gate the eligible PRs together once. Merge in planned order as the global rules and `review-and-merge`'s "Wait for the checks" and "Merge" sections describe.
 
 If combining a PR conflicts beyond its own scope, or the gate fails for a reason outside the set, leave that PR and those depending on it open, gate the rest again, and report it.
 

@@ -43,8 +43,8 @@ Wait for all before acting on any pass; a run that cannot start, fails or times 
   Its correctness pass takes no brief.
 - **Gemini** (`agy`): its correctness brief is the one the Correctness section gives a fresh subagent, with the PR description.
 
-Each reads the first reviewed head once, and its verdict steers nothing: a finding from any side that a check confirms is handled like any other.
-The report marks who found each finding, and gives each reviewer's verdict and alternatives beside the host's, with its model.
+Run each outside pass once, on the first head requiring that pass. Verify findings equally regardless of verdict. Only the host's verdict directs the work.
+Attribute findings and report each reviewer's model, verdict and alternatives alongside the host's.
 
 ## Report
 
