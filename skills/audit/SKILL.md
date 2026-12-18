@@ -37,7 +37,7 @@ For a narrow factual question use only the relevant work. When the owner calls f
 
 ## Test the workflows
 
-Give an independent investigator a user goal, trigger and this section. Withhold the suspected cause. Predict an observable outcome independently of the code and tests. Trace a real producer through each handoff to the final effect, including what survives cancellation, replacement, interruption or reopening where relevant.
+Give an independent investigator a user goal, trigger and this section. Withhold suspected causes and proposed fixes. Predict observable outcomes before reading code or tests. Trace a real producer through each handoff to the final effect, including relevant cancellations, replacements, interruptions or reopenings.
 Vary the order of actions and the point at which another actor can intervene. Reduce a failure to a distinguishing sequence with a nearby working control.
 
 Check inputs actually reach the disputed state and the check runs where relied on. Could both sides agree while wrong? Change the observation, use an independent reference or deliberately break the claim in scratch and see whether the check notices.

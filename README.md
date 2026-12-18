@@ -147,10 +147,12 @@ The three audit commands are owner-invoked. None grants merge permission.
 
 - `audit` — follow complete user activities, check guarantees against independent evidence and compare simpler designs. Covers drift, maintainability and premises in one investigation. Publishes findings and one decision batch. Mechanical fixes require a request. Implementing a redesign needs separate approval.
 - `audit-performance` — profile a workload or the product, measure capacity and peaks and remeasure local behaviour-preserving fixes made during the run.
-- `audit-merges` — inspect interactions in a landed range. Repair confirmed integration defects and follow up on eligible filings.
+- `audit-merges` — inspect interactions in a landed range. Check complete workflows independently. Repair confirmed integration defects and carry the evidence and open choices into referrals.
 - `sweep-issues` — fix and merge every open issue that needs no owner input,
-  asking simple decisions up front and reporting the rest. Owner-invoked, and
-  invoking it grants merge permission for the run.
+  asking simple decisions up front and reporting the rest. Reviewed audit
+  repairs and fixes introducing state, exceptions, ordering rules or behavioural
+  distinctions get design review. Only owner invocation grants merge permission
+  for eligible changes in that run.
 - `review-and-merge` — review a PR, or each of a set the owner names, for
   correctness and design if its diff warrants it, fix what the review
   finds worth fixing, wait for its checks, then merge. Makes design adjustments itself;

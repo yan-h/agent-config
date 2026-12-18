@@ -24,20 +24,24 @@ Read the project's local contract first: review tools, required checks, build ob
 
 ## Decide whether to review
 
-Read the PR's full diff, not only its file list, against the primary branch fetched fresh rather than a local ref that may be stale.
+Read the full diff against the freshly fetched primary branch.
+Review real logic, shared or cached state, concurrency, persistence, security and project risks, including severe failures under Stakes.
+**Design required.** Always review a fix introducing state, an exception, an ordering rule or a behavioural distinction for correctness and design, even in one line.
+Otherwise skip documentation, configuration, mechanical renames, test-only edits and obviously correct one-line changes.
+Treat constants changing what users see, hear or save, including what saved values mean, as logic.
+When unsure, review. State the decision and reason in one line before acting.
 
-Review changes with real logic, shared or cached state, concurrency, persistence, security, or anything the project contract marks as risky, the parts its stakes record names as able to fail severely included.
-Skip it for documentation, configuration, mechanical renames, test-only edits, and obviously correct one-line changes.
-A constant that changes what the user sees, or what a saved value means, is not configuration: a scale change skipped as one shipped a regression.
-When unsure, review.
-State the decision and its reason in one line before acting on it.
+## Weigh a fix
+
+Before coding, state the trigger, observed consequence and which guarantee, if any, requires a change. Apply the global guarantees and Stakes. Recommend a correction, stated limit or owner decision and explain why.
+Before adding a mechanism or special case, try dropping the assumption that needs it. Compare the simpler rule with the local fix, including what the owner would lose.
+Use scratch probes by default. Honour required coverage. Weigh permanent tests separately against Stakes. Prefer a compact check of the shared behaviour. Justify a dedicated fixture by the regression it catches and its maintenance cost.
 
 ## Review
 
 Run the correctness review, design pass and other hosts' reviewers as the `design-review` skill's "Correctness", "Design" and "Other hosts' reviewers" sections describe.
-A pass already run on this change as `design-review` describes, asked for or not, counts as that pass: take its findings through the steps below, and the commits since through the re-read.
-A pass run any other way does not: an author's own `/code-review` missed a bug the full review then found.
-When all have returned, take these steps in order.
+Count only prior passes meeting those instructions, requested or otherwise. Take their findings through the same steps and subsequent commits through the re-read.
+Wait for all passes before acting, then proceed in order.
 
 **The host's rethink verdict** stops the run: leave the PR open and report the alternatives with the recommendation, for the owner to choose.
 
@@ -51,22 +55,18 @@ then a question whose answer a later change can apply without undoing this one, 
 a fix the stakes record pays for is made, or the PR stays open, rather than becoming such an issue;
 and any other question leaves the PR open.
 
-**Alternatives and fixes.** Match each confirmed defect against the design alternatives.
-Make every alternative the verdict places in this change, and one it placed in a follow-up when several defects trace to it;
-a defect such an alternative would remove is fixed by making it, not patched first.
-An alternative that is a question waits for its answer, and so do the defects only it would remove: patching them first cost one run three review rounds.
-File every other alternative placed in a follow-up as an issue, and link it from the PR.
-An alternative that proves unworkable once tried is reported with what defeated it, not filed.
-Every other confirmed finding is fixed, or goes unprotected and is listed, as the global preferences say of what a project guarantees.
-Confirm or dismiss an uncertain finding where a check can; one that stays uncertain is answered in the PR description as uncertain, and is not listed as a limitation.
-Check what a review claims before acting on it or writing it into the PR: an unchecked guess pasted into a PR body became a false claim.
-Keep fixes inside the PR's scope; anything else found along the way goes where the project contract sends it,
-and where it says nothing is reported, not fixed here.
+**Alternatives and fixes.** Check each review claim before acting on it or writing it into the PR. Confirm or dismiss uncertain findings where possible. Mark unresolved ones uncertain in the PR description, outside the limitations.
+Apply the "Weigh a fix" section to review findings too, including proposed tests.
+Match each confirmed defect against the design alternatives.
+Implement every alternative the verdict places here, plus follow-ups that remove several defects. Skip patches those alternatives supersede. Where a choice awaits the owner, its dependent fixes wait too.
+File remaining follow-ups as issues and link them from the PR. If trying an alternative rules it out, report what defeated it instead of filing it.
+Fix other confirmed defects as the global guarantees require. List cases left unprotected with their cost.
+Keep fixes inside the PR's scope. Route unrelated findings by project contract or report them separately.
 
 **Re-read.** After each round of fixes, put that round's changes through the test under "Decide whether to review"; where it calls for one, have the correctness review read them alone, asking only whether they broke something the stakes record pays for, until a re-read finds nothing it pays for:
 re-reads keep finding defects in fixes.
 A re-read is not a fresh review of the whole change, and what it finds that the record calls cheap is listed, not fixed: whole re-reads keep finding smaller things until the owner stops them.
-When the changes or the owner's answers alter the design, by superseding a decision or adding a mechanism the design pass has not tried, the design pass reruns on the whole change beside it.
+When fixes or owner answers change the design, including superseding a decision or meeting “Design required” above, have the host's design pass read the whole revised change alongside the re-read.
 Each re-read is a round, under the global preferences' test from the third.
 
 **Gate.** Commit and push, then run the build and gate the project contract owes once, on the head that will merge, as the global rules say.
