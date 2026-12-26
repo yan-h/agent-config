@@ -2,7 +2,10 @@
 
 Claude API calls are paused until I confirm credits are available again.
 Skip `ask-api`, direct API requests and balance checks. Use a native subagent when a second opinion is needed.
-An explicitly requested Claude Code review may use the subscription.
+
+For requested Claude Code reviews, use the subscription with `ANTHROPIC_API_KEY` unset.
+Unless I specify another model, pass `--model claude-opus-5-6` even when a skill defaults to `opus`, which older CLIs resolve to 5.5.
+For a launcher without a model flag, set `ANTHROPIC_MODEL=claude-opus-5-6` for that invocation.
 
 ## Engineering tradeoffs
 

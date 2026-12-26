@@ -77,8 +77,8 @@ Exit code 4 means the answer was cut off at `--max-tokens`.
 
 ## What the credits pay for
 
-While calls are paused, `$ASK_API_STATE/paused` (default `~/.local/state/ask-api/paused`) makes even a dry run exit 5 before reading credentials.
-Remove that file only when the owner resumes API use.
+During a pause, `API_PAUSED` in `scripts/ask-api` makes even a dry run exit 5 before reading credentials.
+Clear it with the global pause only when the owner resumes API use.
 
 The credits do not cover Claude Code: a session started with the key as `ANTHROPIC_API_KEY` fails with "credit balance too low", so do not route one through it.
 The balance is prepaid, so running out makes calls fail rather than charge while auto-reload stays off in the Console's Billing settings.
