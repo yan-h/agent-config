@@ -1,5 +1,9 @@
 # Global working preferences
 
+Claude API calls are paused until I confirm credits are available again.
+Skip `ask-api`, direct API requests and balance checks. Use a native subagent when a second opinion is needed.
+An explicitly requested Claude Code review may use the subscription.
+
 ## Engineering tradeoffs
 
 Correctness and performance gains must justify their complexity and ongoing maintenance cost; cheap code generation does not make code cheap to own.

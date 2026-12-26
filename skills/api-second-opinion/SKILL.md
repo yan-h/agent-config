@@ -1,6 +1,6 @@
 ---
 name: api-second-opinion
-description: Ask Claude Fable over the Claude API, billed to prepaid credits rather than the subscription, for a design answer, second opinion or design review. When the owner asks for an API call or a second opinion; unasked wherever a Fable subagent would otherwise judge from context you can name and send, and before a design or plan goes to the owner for decision; never from a subagent.
+description: Use for Claude API opinions and reviews only when global preferences allow API use. The owning session can request Fable for a design decision or in place of a Fable subagent.
 ---
 
 # A second opinion over the API
@@ -25,7 +25,7 @@ Run it in the background with a one-hour limit on the shell command (in Claude C
 reviews take about 10 minutes and up to 13, and a run the shell kills is billed for what it streamed while nothing reaches the log.
 The project's `AGENTS.md` (or `CLAUDE.md`) and the owner's global preferences go in the system prompt; `--no-instructions` leaves them out.
 
-## When to call it unasked
+## When to call it unasked if API use is enabled
 
 Call it without being asked in three cases where the answer is judgement rather than search and you can name and send the context it turns on.
 First, before you put a design, a plan or an architectural recommendation to the owner for a decision, unless the choice is small or easily reversed:
@@ -76,6 +76,9 @@ Exit code 3 means the model declined: hand the question to a subagent or answer 
 Exit code 4 means the answer was cut off at `--max-tokens`.
 
 ## What the credits pay for
+
+While calls are paused, `$ASK_API_STATE/paused` (default `~/.local/state/ask-api/paused`) makes even a dry run exit 5 before reading credentials.
+Remove that file only when the owner resumes API use.
 
 The credits do not cover Claude Code: a session started with the key as `ANTHROPIC_API_KEY` fails with "credit balance too low", so do not route one through it.
 The balance is prepaid, so running out makes calls fail rather than charge while auto-reload stays off in the Console's Billing settings.
