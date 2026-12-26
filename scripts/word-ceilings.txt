@@ -1,7 +1,7 @@
-global/AGENTS.md 2386
-global/claude/CLAUDE.md 750
+global/AGENTS.md 2460
+global/claude/CLAUDE.md 706
 global/claude/agents/resumable.md 144
-skills/api-second-opinion/SKILL.md 1362
+skills/api-second-opinion/SKILL.md 1360
 skills/audit-merges/SKILL.md 690
 skills/audit-merges/references/merge-auditor.md 653
 skills/audit-performance/SKILL.md 668

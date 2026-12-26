@@ -33,6 +33,7 @@ DESIGN_PASS = SCRIPT.parents[2] / "design-review" / "references" / "design-pass.
 API_URL = "https://api.anthropic.com"  # never an inherited gateway: it would see the key
 LINES = ("fable", "opus", "sonnet")
 CATALOG_TTL = 24 * 3600
+API_PAUSED = True  # Shared across machines, including sessions with older instructions.
 # A review attaches changed files whole only up to this many characters, about
 # 60k tokens of code. Past calls spent most of their input on large files
 # changed by a line or two, which the diff already shows.
@@ -440,6 +441,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
 
 def main(argv: list[str]) -> int:
     args = parse_args(argv)
+    if API_PAUSED:
+        fail("Claude API calls are paused. Use a native subagent instead.", 5)
     anthropic = ensure_sdk()
     client = anthropic.Anthropic(api_key=api_key(), base_url=API_URL)
 
