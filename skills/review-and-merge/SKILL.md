@@ -45,7 +45,7 @@ Wait for all passes before acting, then proceed in order.
 
 **The host's rethink verdict** stops the run: leave the PR open and report the alternatives with the recommendation, for the owner to choose.
 
-**Questions.** A question is anything the global preferences make the owner's, any item the design pass lists under Questions, and any change to a public interface,
+**Questions.** A question is anything the global preferences make the owner's or the design pass lists under Questions,
 whoever finds it; calling one a defect does not settle it.
 Settle one that the owner's own words already answer, and report how: the owner's messages in chat, an issue or comment the owner wrote, a recorded decision, an intent record, or the global preferences.
 An issue or PR description an agent wrote answers none.
