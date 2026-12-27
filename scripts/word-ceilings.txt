@@ -14,6 +14,6 @@ skills/audit/references/tester.md 304
 skills/design-review/SKILL.md 753
 skills/design-review/references/design-pass.md 576
 skills/propose-rework/SKILL.md 1959
-skills/review-and-merge/SKILL.md 1381
+skills/review-and-merge/SKILL.md 1373
 skills/session-lifecycle/SKILL.md 963
 skills/sweep-issues/SKILL.md 675
