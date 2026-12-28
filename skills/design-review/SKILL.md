@@ -33,19 +33,20 @@ The pass itself, and the shape of the report, are in [references/design-pass.md]
 
 ## Other hosts' reviewers
 
-For a PR or branch, only the coordinating session runs outside reviewers on PATH, never a subagent or review pass.
+Only the PR or branch coordinator runs outside reviewers on PATH, never subagents or review passes.
 Codex runs Gemini and Claude Code. Claude runs Codex and Gemini. Gemini/Antigravity runs Codex.
-Start two background passes per reviewer in parallel with the host's, each limited to one hour.
+Start two background passes per reviewer, all in parallel with each other and the host's, each limited to one hour.
 Review correctness against the merge base with the freshly fetched primary branch.
-Give the design pass the Design section's fresh-agent brief, including `references/design-pass.md` in full.
-Include the text of issues named in briefs, since reviewers lack network access.
+Give design reviewers the Design section's fresh-agent brief including `references/design-pass.md` in full.
+Include global rules on guarantees and tradeoffs and the text of cited issues, since reviewers may lack global instructions and network access.
 Run each outside the host's sandbox for network and credentials as `<this skill's folder>/scripts/review-pass codex|gemini|claude <checkout> <full head SHA> <full merge base SHA> <output file> <brief file>`.
-Never assemble CLI flags yourself because zsh passed flags held in a variable as one word.
-Wait for all before acting on any pass; a run that cannot start, fails or times out is reported and holds nothing.
+Never assemble flags yourself because zsh passed flags held in a variable as one word.
+Set `ANTHROPIC_MODEL` per Claude invocation as global preferences specify.
+Wait for all before acting. Report launch failures, errors and timeouts without blocking.
 
 - **Codex** (`codex`): its passes found confirmed defects no other did (yan-h/agent-config#124).
   Its correctness pass takes no brief.
-- **Gemini** (`agy`) and **Claude Code** (`claude`) take the Correctness section's brief with the PR description. Have them review the diff directly against the contract.
+- **Gemini** (`agy`) and **Claude Code** (`claude`) take the Correctness brief with the PR description. Have them review directly against the contract.
 
 Run each outside pass once, on the first head requiring that pass. Verify findings equally regardless of verdict. Only the host's verdict directs the work.
 Attribute findings and report each reviewer's model, verdict and alternatives alongside the host's.

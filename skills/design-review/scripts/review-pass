@@ -21,7 +21,11 @@ import subprocess
 import sys
 import tempfile
 
-MODELS = {"codex": "gpt-6.2-sol", "gemini": "gemini-4-neon-xhigh", "claude": "claude-opus-5-6"}
+MODELS = {
+    "codex": "gpt-6.2-sol",
+    "gemini": "gemini-4-neon-xhigh",
+    "claude": os.environ.get("ANTHROPIC_MODEL") or "claude-opus-5-6",
+}
 CODEX_FLAGS = [
     "-c", f"model={MODELS['codex']}", "-c", f"review_model={MODELS['codex']}",
     "-c", "model_reasoning_effort=xhigh",
@@ -52,7 +56,7 @@ def run_text(clone, cmd, **io):
     except subprocess.TimeoutExpired:
         fail(f"{cmd[0]} timed out after {TIMEOUT}s")
     if run.returncode != 0:
-        fail(f"{cmd[0]} failed (exit {run.returncode}): {tail(run.stderr or run.stdout)}")
+        fail(f"{cmd[0]} failed (exit {run.returncode}): {tail(run.stderr.strip() or run.stdout)}")
     return run.stdout
 
 

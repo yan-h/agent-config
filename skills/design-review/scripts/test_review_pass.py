@@ -134,7 +134,7 @@ from pathlib import Path
 args = sys.argv
 assert "ANTHROPIC_API_KEY" not in os.environ
 assert os.environ["REVIEW_PASS_ACTIVE"] == "1"
-assert args[args.index("--model") + 1] == "claude-opus-5-6"
+print(args[args.index("--model") + 1])
 assert args[args.index("--effort") + 1] == "high"
 assert "--restricted" in args and "--strict-mcp-config" in args
 assert set(args[args.index("--tools") + 1].split(",")) == {"Read", "Glob", "Grep"}
@@ -146,10 +146,15 @@ print(Path.cwd() / "file.txt")
 """,
         )
         self.env["ANTHROPIC_API_KEY"] = "must-not-be-used"
-        run = self.run_pass("claude", str(self.repo), self.head, self.base, str(self.out), str(self.brief))
-        self.assertEqual(run.returncode, 0, run.stderr)
-        self.assertIn("claude-opus-5-6", run.stdout)
-        self.assertEqual(self.out.read_text().strip(), "file.txt")
+        self.env.pop("ANTHROPIC_MODEL", None)
+        for override in (None, "requested-model"):
+            if override:
+                self.env["ANTHROPIC_MODEL"] = override
+            expected = override or "claude-opus-5-6"
+            run = self.run_pass("claude", str(self.repo), self.head, self.base, str(self.out), str(self.brief))
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertIn(expected, run.stdout)
+            self.assertEqual(self.out.read_text().splitlines(), [expected, "file.txt"])
 
 
 if __name__ == "__main__":
