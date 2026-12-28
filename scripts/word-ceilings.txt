@@ -11,7 +11,7 @@ skills/audit/references/describer.md 204
 skills/audit/references/investigate.md 544
 skills/audit/references/rules.md 392
 skills/audit/references/tester.md 304
-skills/design-review/SKILL.md 753
+skills/design-review/SKILL.md 744
 skills/design-review/references/design-pass.md 576
 skills/propose-rework/SKILL.md 1959
 skills/review-and-merge/SKILL.md 1373

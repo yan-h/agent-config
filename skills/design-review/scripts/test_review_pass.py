@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests for review-pass: recursion guard, child environment, preamble and
-repo-relative path stripping, using stub codex and agy binaries."""
+repo-relative path stripping, using stub reviewer binaries."""
 
 from __future__ import annotations
 
@@ -124,6 +124,32 @@ print(json.dumps({"status": "SUCCESS", "response": response, "duration_seconds":
         self.assertIn("path=file.txt\n", text)
         self.assertIn("launch no other reviewers; there is no network", text)
         self.assertIn("Review brief body.", text)
+
+    def test_claude_reviews_the_diff_read_only_on_subscription(self):
+        make_exe(
+            self.bin / "claude",
+            """#!/usr/bin/env python3
+import os, sys
+from pathlib import Path
+args = sys.argv
+assert "ANTHROPIC_API_KEY" not in os.environ
+assert os.environ["REVIEW_PASS_ACTIVE"] == "1"
+assert args[args.index("--model") + 1] == "claude-opus-5-6"
+assert args[args.index("--effort") + 1] == "high"
+assert "--restricted" in args and "--strict-mcp-config" in args
+assert set(args[args.index("--tools") + 1].split(",")) == {"Read", "Glob", "Grep"}
+diff = Path(args[args.index("--add-dir") + 1]) / "change.diff"
+prompt = sys.stdin.read()
+assert diff.name in prompt and "Review brief body." in prompt
+assert "-base\\n+head" in diff.read_text()
+print(Path.cwd() / "file.txt")
+""",
+        )
+        self.env["ANTHROPIC_API_KEY"] = "must-not-be-used"
+        run = self.run_pass("claude", str(self.repo), self.head, self.base, str(self.out), str(self.brief))
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("claude-opus-5-6", run.stdout)
+        self.assertEqual(self.out.read_text().strip(), "file.txt")
 
 
 if __name__ == "__main__":

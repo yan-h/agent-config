@@ -33,7 +33,8 @@ skill's "Record the answers" section says. Nothing the owner did not answer is h
 - **The effort of Claude's review and design passes.** High where Codex or Gemini read the same change beside them, xhigh otherwise; audit surveys stay at xhigh. 2026-11-27, #146, superseding PR #143's xhigh for every review.
 - **The effort of Gemini's and Codex's review and design passes.** Stay at xhigh even when another host's reviewers read the same change ("Let's stay at xhigh"); the `high` exception moves to `global/claude/CLAUDE.md`. 2026-12-11.
 - **Gemini beside Claude's reviews.** Kept after its trial (#137), without the per-PR trial comment. 2026-11-27, #146.
-- **Other hosts' reviewers from Gemini and Codex sessions.** Yes: Gemini runs Codex's passes in parallel with its own, and Codex runs Gemini's, as Claude runs both. 2026-12-11.
+- **Other hosts' reviewers from Gemini and Codex sessions.** Gemini runs Codex's passes in parallel with its own, and Codex runs Gemini's, as Claude runs both. 2026-12-11. The Codex choice is superseded below.
+- **Reviewers from Codex sessions.** Run Claude Code alongside Gemini for correctness and design. 2026-12-27.
 - **Sizing the reviewer panel by a change's risk.** No: Codex and Gemini read every change that gets a review, since their quota is spare. 2026-11-27, #146.
 - **Who settles a review question that is the owner's.** Only his own words: chat, an issue or comment he wrote, a recorded decision, an intent record, the global preferences. An agent-written issue or PR description does not. 2026-11-14, #103 (B1); in #104.
 - **"Autonomously", and a fix the stakes record pays for.** The fix is made, or the PR stays open. 2026-11-14, #103 (B2); in #104.
